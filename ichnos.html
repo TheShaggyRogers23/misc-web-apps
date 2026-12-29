@@ -89,6 +89,8 @@ body[data-theme=pink] .del{background:#7a2438}
 <div class="settingGroup">Stats</div>
 <div class="row"><label>Use stats and timer</label><input id="statsOn" type="checkbox" onchange="changeStats()"></div>
 <div class="row"><label>Reset stats</label><button onclick="openReset()">Reset Stats</button></div>
+<div class="settingGroup">Feedback</div>
+<div class="row"><label>Vibration intensity</label><select id="vibrationLevel" onchange="changeVibration()"><option value="off">Off</option><option value="light">Light</option><option value="medium">Medium</option><option value="strong">Strong</option></select></div>
 <div class="settingGroup">Appearance</div>
 <div class="row"><label>Color theme</label><select id="theme" onchange="changeTheme()"><option value="midnight">Midnight</option><option value="light">Light</option><option value="red">Red</option><option value="orange">Orange</option><option value="yellow">Yellow</option><option value="green">Green</option><option value="blue">Blue</option><option value="indigo">Indigo</option><option value="violet">Violet</option><option value="pink">Pink</option></select></div></div>
 </main>
@@ -108,19 +110,20 @@ body[data-theme=pink] .del{background:#7a2438}
 <label><input type="checkbox" id="shareStats" onchange="updateShareCode()"> Include stats</label></div>
 <textarea id="shareCode" readonly></textarea>
 <div class="resetButtons"><button onclick="closeShare()">Close</button><button id="copyShare" onclick="copyShare()">Copy Code</button></div></div></div>
-<script> var P=[],i=0,done=false,show=false,nOpen=false,sOpen=false,setOpen=false,saveOpen=false,pair="LR",useStats=true,theme="midnight",curName="",saved=[],stats={attempts:0,completed:0,bestStep:0,bestTime:0},t0=0,elapsed=0,timer=null;
+<script> var P=[],i=0,done=false,show=false,nOpen=false,sOpen=false,setOpen=false,saveOpen=false,pair="LR",useStats=true,vibrationLevel="off",theme="midnight",curName="",saved=[],stats={attempts:0,completed:0,bestStep:0,bestTime:0},t0=0,elapsed=0,timer=null;
 function $(id){return document.getElementById(id)}
 function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function blankStats(){return{attempts:0,completed:0,bestStep:0,bestTime:0}}
 function storeStats(){saved.forEach(function(x){if(x.name.toLowerCase()===curName.toLowerCase()){x.stats=Object.assign({},stats);put("ichnosSavedPatterns",saved)}})}
-function save(){put("ichnosCurrentState",{p:P,i:i,d:done,k:show,n:nOpen,s:sOpen,e:setOpen,l:pair,u:useStats,t:theme,c:curName,o:$("notes").value,g:$("len").value,m:$("pname").value,a:$("st").textContent,q:stats,v:saveOpen})}
-function load(){var s=get("ichnosCurrentState",null);if(!s||!Array.isArray(s.p)||!s.p.length)return false; P=s.p;i=Math.min(Math.max(s.i||0,0),P.length);done=!!s.d;show=!!s.k;nOpen=!!s.n;sOpen=!!s.s;setOpen=!!s.e;pair=s.l||"LR";useStats=!!s.u;theme=s.t==="forest"?"green":(s.t||"midnight");curName=s.c||"";stats=s.q||stats;saveOpen=!!s.v; $("len").value=s.g||P.length;$("pname").value=s.m||"";$("notes").value=s.o||"";$("st").textContent=s.a||"Ready"; drawKey();name();prog();notesUI();savedUI();setUI();saveUI();apply();keyUI();sizeNotes();return true}
+function save(){put("ichnosCurrentState",{p:P,i:i,d:done,k:show,n:nOpen,s:sOpen,e:setOpen,l:pair,u:useStats,b:vibrationLevel,t:theme,c:curName,o:$("notes").value,g:$("len").value,m:$("pname").value,a:$("st").textContent,q:stats,v:saveOpen})}
+function load(){var s=get("ichnosCurrentState",null);if(!s||!Array.isArray(s.p)||!s.p.length)return false; P=s.p;i=Math.min(Math.max(s.i||0,0),P.length);done=!!s.d;show=!!s.k;nOpen=!!s.n;sOpen=!!s.s;setOpen=!!s.e;pair=s.l||"LR";useStats=!!s.u;vibrationLevel=["off","light","medium","strong"].includes(s.b)?s.b:"off";theme=s.t==="forest"?"green":(s.t||"midnight");curName=s.c||"";stats=s.q||stats;saveOpen=!!s.v; $("len").value=s.g||P.length;$("pname").value=s.m||"";$("notes").value=s.o||"";$("st").textContent=s.a||"Ready"; drawKey();name();prog();notesUI();savedUI();setUI();saveUI();apply();keyUI();sizeNotes();return true}
 function make(){var n=parseInt($("len").value,10)||50;n=Math.min(500,Math.max(7,n));$("len").value=n;P=[]; for(var x=0;x<n;x++)P.push(Math.random()<.5?"L":"R");curName="";stats=blankStats();$("notes").value="";$("pname").value="";nOpen=false;notesUI();sizeNotes();restart("New pattern");drawStats();drawKey();name();save()}
 function restart(m){i=0;done=false;resetTimer();$("st").textContent=m||"Ready";$("st").className="";prog();save()}
 function prog(){$("cnt").textContent=i+" / "+P.length;$("bar").style.width=P.length?i/P.length*100+"%":"0%"}
 function name(){$("cur").textContent=curName||"Unsaved pattern";$("cur").className=curName?"":"unsaved"}
-function choose(side){if(done)return;var st=$("st"); if(side===P[i]){if(i===0)startTimer();i++;if(i>stats.bestStep){stats.bestStep=i;storeStats()}prog(); if(i>=P.length){done=true;stopTimer();stats.attempts++;stats.completed++;if(!stats.bestTime||elapsed<stats.bestTime)stats.bestTime=elapsed;storeStats();drawStats();st.textContent="Pattern complete";st.className="done"}else{st.textContent="Good";st.className=""}} else{var f=i+1;stats.attempts++;storeStats();restart("Wrong at "+f+". Back to start.");st.className="fail";drawStats()}save()}
+function buzz(wrong){if(vibrationLevel==="off"||!navigator.vibrate)return;var ms=vibrationLevel==="light"?(wrong?120:35):vibrationLevel==="medium"?(wrong?150:50):(wrong?220:80);navigator.vibrate(ms)}
+function choose(side){if(done)return;var st=$("st"); if(side===P[i]){buzz(false);if(i===0)startTimer();i++;if(i>stats.bestStep){stats.bestStep=i;storeStats()}prog(); if(i>=P.length){done=true;stopTimer();stats.attempts++;stats.completed++;if(!stats.bestTime||elapsed<stats.bestTime)stats.bestTime=elapsed;storeStats();drawStats();st.textContent="Pattern complete";st.className="done"}else{st.textContent="Good";st.className=""}} else{buzz(true);var f=i+1;stats.attempts++;storeStats();restart("Wrong at "+f+". Back to start.");st.className="fail";drawStats()}save()}
 function keyRows(){var a=P.map(function(x){return x==="L"?pair[0]:pair[1]}),g=[];for(var x=0;x<a.length;x+=10)g.push(a.slice(x,x+10).join(" "));return g}
 function drawKey(){$("key").innerHTML=keyRows().join("<br>")+'<br><button onclick="copyKey()" id="copy">Copy Key</button>'}
 function copyKey(){var text=keyRows().join("\n"),b=$("copy");function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy Key"},1200)}
@@ -271,7 +274,7 @@ function drawStats(){$("stats").style.display=useStats?"block":"none";if(useStat
 function startTimer(){if(!useStats||timer)return;t0=Date.now()-elapsed;timer=setInterval(function(){elapsed=Date.now()-t0;drawStats()},100)}
 function stopTimer(){if(timer){clearInterval(timer);timer=null;elapsed=Date.now()-t0}}
 function resetTimer(){if(timer)clearInterval(timer);timer=null;t0=0;elapsed=0;drawStats()}
-function apply(){document.body.setAttribute("data-theme",theme);$("keyL").value=pair[0];$("keyR").value=pair[1];if(["LR","01","12","AB","XY","←→"].includes(pair))$("preset").value=pair;else $("preset").value="custom";$("statsOn").checked=useStats;$("theme").value=theme; $("lb").textContent=pair==="LR"?"LEFT":pair[0];$("rb").textContent=pair==="LR"?"RIGHT":pair[1];drawKey();drawStats()}
+function apply(){document.body.setAttribute("data-theme",theme);$("keyL").value=pair[0];$("keyR").value=pair[1];if(["LR","01","12","AB","XY","←→"].includes(pair))$("preset").value=pair;else $("preset").value="custom";$("statsOn").checked=useStats;$("vibrationLevel").value=vibrationLevel;$("theme").value=theme; $("lb").textContent=pair==="LR"?"LEFT":pair[0];$("rb").textContent=pair==="LR"?"RIGHT":pair[1];drawKey();drawStats()}
 function setUI(){$("setBox").style.display=setOpen?"block":"none";$("setT").textContent=setOpen?"Settings ▾":"Settings ▸"}
 function toggleSet(){setOpen=!setOpen;setUI();save()}
 function changePreset(){if($("preset").value==="custom"){$("keyL").focus();$("keyL").select();save();return}pair=$("preset").value;apply();save()}
@@ -279,6 +282,7 @@ function changeKeys(){var a=$("keyL").value.trim().toUpperCase(),b=$("keyR").val
 if(!/^\S$/.test(a)||!/^\S$/.test(b)||a===b){apply();$("st").textContent="Use two different characters";$("st").className="fail";return}
 pair=a+b;apply();save()}
 function changeStats(){useStats=$("statsOn").checked;if(!useStats)resetTimer();apply();save()}
+function changeVibration(){vibrationLevel=$("vibrationLevel").value;buzz(false);save()}
 function changeTheme(){theme=$("theme").value;apply();save()}
 function openKb(){try{$("phone").focus({preventScroll:true})}catch(e){$("phone").focus()}}
 function kbInput(x){var v=x.value;x.value="";if(!v)return;var k=v.charAt(v.length-1).toUpperCase();if(k===pair[0])choose("L");else if(k===pair[1])choose("R")}
