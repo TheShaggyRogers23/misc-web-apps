@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ichnos</title>
+<meta name="description" content="Left or right. One mistake sends you back to the start.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Cpath d='M18 14l12 18-12 18zM46 14L34 32l12 18z' fill='%23e5e7eb'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}:root{--b:#101418;--p:#171d24;--l:#2a343f;--t:#f2f5f7;--m:#9fb0bf;--i:#0f1419;--u:#26313c;--c:#245a9c;--k:#0d1217}
+body[data-theme=red]{--b:#1c0d0d;--p:#2a1414;--l:#4a2626;--t:#fff1f1;--m:#d8aaaa;--i:#180b0b;--u:#3d2020;--c:#a61e1e;--k:#150909}
+body[data-theme=orange]{--b:#1d1208;--p:#2b1b0e;--l:#4d331b;--t:#fff4e8;--m:#dcb894;--i:#190f07;--u:#402a17;--c:#b45f06;--k:#160d06}
+body[data-theme=yellow]{--b:#1c1908;--p:#2a260e;--l:#4a431b;--t:#fffbe8;--m:#d8cf9a;--i:#181506;--u:#3d3817;--c:#9c7a00;--k:#151205}
+body[data-theme=green]{--b:#0d1712;--p:#14231b;--l:#294237;--t:#eef7f1;--m:#a7c2b2;--i:#0b1510;--u:#24382e;--c:#177245;--k:#0a130e}
+body[data-theme=blue]{--b:#0a1420;--p:#111f30;--l:#243d57;--t:#eef6ff;--m:#a9c3dc;--i:#08111b;--u:#1c3047;--c:#155a96;--k:#07101a}
+body[data-theme=indigo]{--b:#101225;--p:#191b36;--l:#30345e;--t:#f0f1ff;--m:#b3b7dd;--i:#0d0e1e;--u:#272a4d;--c:#4b2f9e;--k:#0b0c1a}
+body[data-theme=violet]{--b:#180f22;--p:#251735;--l:#422a5c;--t:#f8f0ff;--m:#cbb3e0;--i:#140b1d;--u:#37234d;--c:#6d247d;--k:#12091a}
+body[data-theme=light]{--b:#eef2f6;--p:#fff;--l:#d5dee8;--t:#17212b;--m:#65758a;--i:#f4f7fa;--u:#e3ebf3;--c:#2f6fb3;--k:#f4f7fa}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--b);color:var(--t);font-family:Arial,sans-serif;padding:14px}
+.app{width:760px;max-width:100%;background:var(--p);border:1px solid var(--l);border-radius:18px;padding:22px;text-align:center}
+h1{margin:0 0 4px;font-size:34px;letter-spacing:2px}h2{margin:20px 0 12px}.sub,#cur,#cnt,.empty{color:var(--m)}.sub{margin-bottom:16px}.controls{margin-bottom:14px}.controls>*{margin:5px}label{color:var(--m);font-size:14px}
+input,select{padding:10px;border-radius:10px;border:1px solid var(--l);background:var(--i);color:var(--t);font-size:16px}#len{width:82px;text-align:center}#pname{width:240px;max-width:100%}
+button{border:0;border-radius:12px;padding:11px 16px;background:var(--u);color:var(--t);font-size:15px;cursor:pointer}
+.wrap{height:14px;background:var(--k);border-radius:99px;overflow:hidden;margin:18px 0 10px}#bar{height:100%;width:0;background:#35c759}
+#cur{display:inline-block;margin-top:14px;padding:7px 16px;border:1px solid var(--c);border-radius:10px;background:var(--k);color:var(--t);font-size:18px;font-weight:bold;letter-spacing:.3px}#cur.unsaved{border-style:dashed;color:var(--m);font-style:italic}#st{min-height:28px;font-size:20px;font-weight:bold;margin:12px 0 2px}#cnt{margin-bottom:14px}
+.choices{margin:8px 0 16px}.choice{width:47%;padding:34px 10px;font-size:30px;font-weight:bold;border-radius:18px;background:var(--c);color:#f4f7fa;border:1px solid rgba(255,255,255,.14);margin:0 1%}
+.left{text-align:left}.toggle{width:100%;text-align:left}.box{display:none;margin-top:10px}
+#notes{width:100%;min-height:48px;resize:none;overflow:hidden;padding:12px;border-radius:12px;border:1px solid var(--l);background:var(--i);color:var(--t);font:16px/1.5 Arial}
+#key{display:none;background:var(--k);border:1px solid var(--l);border-radius:14px;padding:16px;margin-top:18px;text-align:left;line-height:1.9;font:18px Consolas,monospace;word-break:break-word}
+.done{color:#35c759}.fail{color:#ff453a}.hint{color:var(--m);font-size:13px;margin-top:16px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--l);text-align:left}.meta{color:var(--m);font-size:14px}.del{background:#5a2d35}
+.big{margin-top:12px;font-size:17px;font-weight:bold;padding:15px 16px}#stats{display:none;margin-top:12px}.statGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.statGrid+.statGrid{grid-template-columns:repeat(2,1fr);margin-top:8px}.statCard{background:var(--k);border:1px solid var(--l);border-radius:12px;padding:9px 6px}.statLabel{color:var(--m);font-size:12px;text-transform:uppercase;letter-spacing:.5px}.statValue{font-size:18px;font-weight:bold;margin-top:2px}
+#setBox{text-align:left;padding:16px;border:1px solid var(--l);border-radius:14px;background:var(--k)}.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0}.row label{color:var(--t);font-size:15px}.row input{width:20px;height:20px}
+#phone{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}.keyControls{display:flex;gap:14px}.keyControl{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--m);font-size:13px}.row .keyInput{width:54px;height:48px;padding:8px;text-align:center;text-transform:uppercase;font-size:21px;font-weight:bold}
+#resetModal,#shareModal,#duplicateModal,#messageModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:20px;z-index:10}
+.resetPanel{width:560px;max-width:100%;max-height:85vh;overflow:auto;background:var(--p);border:1px solid var(--l);border-radius:18px;padding:24px;text-align:left}
+.resetItem{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--l)}.resetItem input{width:22px;height:22px;margin-top:2px}.shareOptions{display:grid;gap:12px;margin:16px 0}.shareOptions label{display:flex;gap:10px;align-items:center;color:var(--t);font-size:15px}.shareOptions input{width:22px;height:22px}#shareCode,#importCode{width:100%;min-height:92px;resize:vertical;padding:12px;border-radius:12px;border:1px solid var(--l);background:var(--i);color:var(--t);font:14px Consolas,monospace}.importBox{margin-top:18px;text-align:left}.importBox button{margin-top:10px}.savedButtons{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.resetButtons{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.settingGroup{margin:18px 0 4px;color:var(--m);font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}.settingGroup:first-child{margin-top:0}
+.sectionToggle{margin-top:12px;font-size:17px;font-weight:bold;padding:15px 16px}.saveBox{text-align:center;padding-top:14px}
+.hint{color:var(--m);font-size:13px;margin:-4px 0 14px;line-height:1.4}
+.resetItem.disabled{opacity:.45}
+.actionGroup{padding:16px 0;text-align:left}.actionGroup+.actionGroup{border-top:1px solid var(--l)}
+.actionGroup h3{margin:0 0 10px;font-size:15px;color:var(--m);text-transform:uppercase;letter-spacing:.8px}
+.actionButtons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actionButtons button,.fullBtn{width:100%}
+.actionGroup input{width:100%;margin-bottom:10px}.actionGroup .importBox{margin-top:0}
+.item{display:block;min-width:0}.item b{overflow-wrap:anywhere}
+.savedButtons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.savedButtons button{padding:10px 4px;font-size:14px}
+@media(max-width:420px){.savedButtons{grid-template-columns:repeat(2,1fr)}}
+#cur{max-width:100%;overflow-wrap:anywhere}#st{max-width:100%;overflow-wrap:anywhere}
+body[data-theme=light] .del{background:#f6d7da;color:#7a1f2b;border:1px solid #d99aa2}
+.row{flex-wrap:wrap}.hint{flex-basis:100%;margin:2px 0 8px}
+.del{border:1px solid rgba(255,255,255,.14);color:#ffe1e5}
+body[data-theme=midnight] .del,body:not([data-theme]) .del{background:#5a2d35}
+body[data-theme=red] .del{background:#7a1f2b}
+body[data-theme=orange] .del{background:#7a2e1f}
+body[data-theme=yellow] .del{background:#75501d}
+body[data-theme=green] .del{background:#63313a}
+body[data-theme=blue] .del{background:#5d3045}
+body[data-theme=indigo] .del{background:#652b45}
+body[data-theme=violet] .del{background:#6d2438}
+.divider{width:100%;height:14px;background:#05080d;border-radius:999px;margin:18px auto}body[data-theme=light] .divider{background:#cbd5e1}
+#key{margin-bottom:0}.divider{margin:18px auto}
+#saveT{margin-top:0}
+.dividerWrap{padding:14px 0}.divider{margin:0 auto}#nBox,#key{margin-bottom:0}#saveT{margin-top:0}
+#notes{display:block}
+body[data-theme=pink]{--b:#21101a;--p:#301827;--l:#55243d;--t:#fff0f7;--m:#e3b7cc;--i:#1b0d16;--u:#472338;--c:#8a2f5f;--k:#180b13}
+body[data-theme=pink] .del{background:#7a2438}
+</style></head>
+<body><main class="app">
+<h1>ICHNOS</h1><div class="sub">Left or right. One mistake sends you back.</div>
+<div class="controls"><label>Length <input id="len" type="number" min="7" max="500" value="50" oninput="save()"></label> <button onclick="make()">New Pattern</button><button id="see" onclick="toggleKey()">See Pattern</button><button onclick="restart('Restarted')">Restart</button></div>
+<div class="wrap"><div id="bar"></div></div><div id="cur">Unsaved pattern</div><div id="stats"></div><div id="st">Ready</div><div id="cnt">0 / 50</div>
+<div class="choices"><button class="choice" id="lb" onclick="choose('L')">LEFT</button><button class="choice" id="rb" onclick="choose('R')">RIGHT</button></div>
+<div class="left"><button class="toggle" id="nT" onclick="toggleNotes()">Notes ▸</button><div class="box" id="nBox"><textarea id="notes" rows="1" placeholder="Notes for this pattern" oninput="notesChanged()"></textarea></div></div>
+<div id="key"></div><div class="dividerWrap"><div class="divider"></div></div><input id="phone" autocomplete="off" onkeydown="kbKey(event)" oninput="kbInput(this)">
+<div class="left"><button class="toggle sectionToggle" id="saveT" onclick="toggleSave()">Save, export, or import ▸</button>
+<div class="box saveBox" id="saveBox">
+<div class="actionGroup"><h3>Save current pattern</h3>
+<input id="pname" maxlength="40" placeholder="Pattern name" oninput="save()">
+<div class="actionButtons"><button onclick="savePattern()">Save Pattern</button><button onclick="openExportCurrent()">Export Current</button></div></div>
+<div class="actionGroup"><h3>Backup</h3>
+<button class="fullBtn" onclick="exportAll()">Export All Patterns</button></div>
+<div class="actionGroup"><h3>Import</h3>
+<div class="importBox"><textarea id="importCode" placeholder="Paste an Ichnos code"></textarea>
+<button class="fullBtn" onclick="importCode()">Import Pattern</button></div></div>
+</div></div>
+<button class="toggle big" id="sT" onclick="toggleSaved()">Saved patterns ▸</button><div class="box" id="savedWrap"><input id="savedSearch" placeholder="Search saved patterns" oninput="drawSaved()" style="width:100%;margin-bottom:6px"><div id="saved"></div></div>
+<button class="toggle big" id="setT" onclick="toggleSet()">Settings ▸</button><div class="box" id="setBox">
+<div class="settingGroup">Choices</div>
+<div class="row"><label>Choice presets</label><select id="preset" onchange="changePreset()"><option value="LR">L / R</option><option value="01">0 / 1</option><option value="12">1 / 2</option><option value="AB">A / B</option><option value="XY">X / Y</option><option value="←→">← / →</option><option value="custom">Custom</option></select><div class="hint">For Custom, enter your two characters in Keyboard inputs below.</div></div>
+<div class="row"><label>Keyboard inputs</label><span class="keyControls"><label class="keyControl">Left<input class="keyInput" id="keyL" maxlength="1" value="L" onchange="changeKeys()"></label><label class="keyControl">Right<input class="keyInput" id="keyR" maxlength="1" value="R" onchange="changeKeys()"></label></span></div>
+<div class="row"><label>Phone keyboard</label><button onclick="openKb()">Open Keyboard</button></div>
+<div class="settingGroup">Stats</div>
+<div class="row"><label>Use stats and timer</label><input id="statsOn" type="checkbox" onchange="changeStats()"></div>
+<div class="row"><label>Reset stats</label><button onclick="openReset()">Reset Stats</button></div>
+<div class="settingGroup">Appearance</div>
+<div class="row"><label>Color theme</label><select id="theme" onchange="changeTheme()"><option value="midnight">Midnight</option><option value="light">Light</option><option value="red">Red</option><option value="orange">Orange</option><option value="yellow">Yellow</option><option value="green">Green</option><option value="blue">Blue</option><option value="indigo">Indigo</option><option value="violet">Violet</option><option value="pink">Pink</option></select></div></div>
+</main>
+<div id="resetModal"><div class="resetPanel"><h2>Reset stats</h2><p class="empty">Select the patterns whose stats you want to reset.</p><div id="resetList"></div>
+<div class="resetButtons"><button onclick="closeReset()">Cancel</button><button class="del" onclick="confirmReset()">Confirm Reset</button></div></div></div>
+<div id="duplicateModal"><div class="resetPanel"><h2>Name already used</h2>
+<p class="empty" id="duplicateText"></p>
+<div class="actionButtons"><button onclick="duplicateRename()">Rename</button><button onclick="duplicateCopy()">Save as Copy</button></div>
+<div class="resetButtons"><button onclick="closeDuplicate()">Cancel</button><button class="del" onclick="duplicateReplace()">Replace</button></div></div></div>
+<div id="messageModal"><div class="resetPanel"><h2 id="messageTitle"></h2>
+<p class="empty" id="messageText" style="overflow-wrap:anywhere"></p>
+<input id="messageInput" maxlength="40" style="display:none;width:100%;margin:12px 0">
+<div class="resetButtons"><button id="messageCancel" onclick="closeMessage()">Cancel</button><button id="messageConfirm" onclick="confirmMessage()">OK</button></div></div></div>
+<div id="shareModal"><div class="resetPanel"><h2 id="shareTitle">Export pattern</h2>
+<p class="empty">The code always includes the title and pattern.</p>
+<div class="shareOptions"><label><input type="checkbox" id="shareNotes" onchange="updateShareCode()"> Include notes</label>
+<label><input type="checkbox" id="shareStats" onchange="updateShareCode()"> Include stats</label></div>
+<textarea id="shareCode" readonly></textarea>
+<div class="resetButtons"><button onclick="closeShare()">Close</button><button id="copyShare" onclick="copyShare()">Copy Code</button></div></div></div>
+<script> var P=[],i=0,done=false,show=false,nOpen=false,sOpen=false,setOpen=false,saveOpen=false,pair="LR",useStats=true,theme="midnight",curName="",saved=[],stats={attempts:0,completed:0,bestStep:0,bestTime:0},t0=0,elapsed=0,timer=null;
+function $(id){return document.getElementById(id)}
+function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function blankStats(){return{attempts:0,completed:0,bestStep:0,bestTime:0}}
+function storeStats(){saved.forEach(function(x){if(x.name.toLowerCase()===curName.toLowerCase()){x.stats=Object.assign({},stats);put("ichnosSavedPatterns",saved)}})}
+function save(){put("ichnosCurrentState",{p:P,i:i,d:done,k:show,n:nOpen,s:sOpen,e:setOpen,l:pair,u:useStats,t:theme,c:curName,o:$("notes").value,g:$("len").value,m:$("pname").value,a:$("st").textContent,q:stats,v:saveOpen})}
+function load(){var s=get("ichnosCurrentState",null);if(!s||!Array.isArray(s.p)||!s.p.length)return false; P=s.p;i=Math.min(Math.max(s.i||0,0),P.length);done=!!s.d;show=!!s.k;nOpen=!!s.n;sOpen=!!s.s;setOpen=!!s.e;pair=s.l||"LR";useStats=!!s.u;theme=s.t==="forest"?"green":(s.t||"midnight");curName=s.c||"";stats=s.q||stats;saveOpen=!!s.v; $("len").value=s.g||P.length;$("pname").value=s.m||"";$("notes").value=s.o||"";$("st").textContent=s.a||"Ready"; drawKey();name();prog();notesUI();savedUI();setUI();saveUI();apply();keyUI();sizeNotes();return true}
+function make(){var n=parseInt($("len").value,10)||50;n=Math.min(500,Math.max(7,n));$("len").value=n;P=[]; for(var x=0;x<n;x++)P.push(Math.random()<.5?"L":"R");curName="";stats=blankStats();$("notes").value="";$("pname").value="";nOpen=false;notesUI();sizeNotes();restart("New pattern");drawStats();drawKey();name();save()}
+function restart(m){i=0;done=false;resetTimer();$("st").textContent=m||"Ready";$("st").className="";prog();save()}
+function prog(){$("cnt").textContent=i+" / "+P.length;$("bar").style.width=P.length?i/P.length*100+"%":"0%"}
+function name(){$("cur").textContent=curName||"Unsaved pattern";$("cur").className=curName?"":"unsaved"}
+function choose(side){if(done)return;var st=$("st"); if(side===P[i]){if(i===0)startTimer();i++;if(i>stats.bestStep){stats.bestStep=i;storeStats()}prog(); if(i>=P.length){done=true;stopTimer();stats.attempts++;stats.completed++;if(!stats.bestTime||elapsed<stats.bestTime)stats.bestTime=elapsed;storeStats();drawStats();st.textContent="Pattern complete";st.className="done"}else{st.textContent="Good";st.className=""}} else{var f=i+1;stats.attempts++;storeStats();restart("Wrong at "+f+". Back to start.");st.className="fail";drawStats()}save()}
+function keyRows(){var a=P.map(function(x){return x==="L"?pair[0]:pair[1]}),g=[];for(var x=0;x<a.length;x+=10)g.push(a.slice(x,x+10).join(" "));return g}
+function drawKey(){$("key").innerHTML=keyRows().join("<br>")+'<br><button onclick="copyKey()" id="copy">Copy Key</button>'}
+function copyKey(){var text=keyRows().join("\n"),b=$("copy");function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy Key"},1200)}
+function fb(){var t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){b.textContent="Copy failed"}document.body.removeChild(t)} if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,fb);else fb()}
+function keyUI(){$("key").style.display=show?"block":"none";$("see").textContent=show?"Hide Pattern":"See Pattern"}
+function toggleKey(){show=!show;keyUI();save()}
+function notesUI(){$("nBox").style.display=nOpen?"block":"none";$("nT").textContent=nOpen?"Notes ▾":"Notes ▸"}
+function toggleNotes(){nOpen=!nOpen;notesUI();sizeNotes();save()}
+function sizeNotes(){var n=$("notes");n.style.height="auto";n.style.height=n.scrollHeight+"px"}
+function notesChanged(){var n=$("notes"),a=n.value.split("\n");if(a.length>100)n.value=a.slice(0,100).join("\n");sizeNotes(); saved.forEach(function(x){if(x.name.toLowerCase()===curName.toLowerCase()){x.notes=n.value;put("ichnosSavedPatterns",saved)}});save()}
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+var pendingSaveName="",forceSave=false;
+function savePattern(){var n=$("pname").value.trim()||curName||"Pattern "+(saved.length+1),f=-1; saved.forEach(function(x,j){if(x.name.toLowerCase()===n.toLowerCase())f=j});if(f>=0&&curName.toLowerCase()!==n.toLowerCase()&&!forceSave){pendingSaveName=n;$("duplicateText").textContent='A saved pattern already uses the name "'+saved[f].name+'". Rename this pattern, save it as a copy, or replace the saved pattern.';$("duplicateModal").style.display="flex";return}
+var item={name:n,pattern:P.slice(),notes:$("notes").value,stats:Object.assign({},stats)}; if(f>=0)saved[f]=item;else saved.push(item);curName=n;$("pname").value="";var ok=put("ichnosSavedPatterns",saved);drawSaved();name();$("st").textContent=ok?"Saved as "+n:"Saved this session only";$("st").className="done";save()}
+function closeDuplicate(){$("duplicateModal").style.display="none"}
+function duplicateRename(){closeDuplicate();$("pname").focus();$("pname").select()}
+function duplicateCopy(){var base=pendingSaveName,name=base,n=2;
+while(saved.some(function(x){return x.name.toLowerCase()===name.toLowerCase()}))name=base+" "+n++;
+$("pname").value=name;closeDuplicate();savePattern()}
+function duplicateReplace(){forceSave=true;closeDuplicate();savePattern();forceSave=false}
+function loadPattern(j){var x=saved[j];if(!x)return;P=x.pattern.slice();curName=x.name;stats=Object.assign(blankStats(),x.stats||{});$("notes").value=x.notes||"";sizeNotes();$("len").value=P.length;keyUI();restart("Loaded "+x.name);drawStats();drawKey();name();save()}
+var messageCallback=null;
+function showMessage(title,text){$("messageTitle").textContent=title;$("messageText").textContent=text;$("messageInput").style.display="none";$("messageCancel").style.display="none";$("messageConfirm").textContent="OK";$("messageConfirm").className="";messageCallback=null;$("messageModal").style.display="flex"}
+function showConfirm(title,text,label,callback,danger){$("messageTitle").textContent=title;$("messageText").textContent=text;$("messageInput").style.display="none";$("messageCancel").style.display="";$("messageConfirm").textContent=label;$("messageConfirm").className=danger?"del":"";messageCallback=callback;$("messageModal").style.display="flex"}
+function showPrompt(title,text,value,callback){$("messageTitle").textContent=title;$("messageText").textContent=text;$("messageInput").style.display="block";$("messageInput").value=value;$("messageCancel").style.display="";$("messageConfirm").textContent="Save";$("messageConfirm").className="";messageCallback=callback;$("messageModal").style.display="flex";setTimeout(function(){$("messageInput").focus();$("messageInput").select()},0)}
+function closeMessage(){$("messageModal").style.display="none";messageCallback=null}
+function confirmMessage(){var callback=messageCallback,value=$("messageInput").value;closeMessage();if(callback)callback(value)}
+function delPattern(j){var x=saved[j];if(!x)return;
+showConfirm("Delete pattern",'Delete saved pattern "'+x.name+'"? This cannot be undone.',"Delete",function(){
+saved.splice(j,1);put("ichnosSavedPatterns",saved);drawSaved();
+if(curName.toLowerCase()===x.name.toLowerCase()){curName="";name()}
+$("st").textContent="Deleted "+x.name;$("st").className="";save()},true)}
+function savedUI(){$("savedWrap").style.display=sOpen?"block":"none";$("sT").textContent=sOpen?"Saved patterns ▾":"Saved patterns ▸"}
+function saveUI(){$("saveBox").style.display=saveOpen?"block":"none";$("saveT").textContent=saveOpen?"Save, export, or import ▾":"Save, export, or import ▸"}
+function toggleSave(){saveOpen=!saveOpen;saveUI();save()}
+function toggleSaved(){sOpen=!sOpen;savedUI();save()}
+function drawSaved(){var query=($("savedSearch")?$("savedSearch").value:"").trim().toLowerCase();
+if(!saved.length){$("saved").innerHTML='<p class="empty">None saved yet.</p>';return}
+var matches=saved.map(function(x,j){return{x:x,j:j}}).filter(function(item){
+return !query||item.x.name.toLowerCase().includes(query)||String(item.x.pattern.length).includes(query)||(item.x.notes||"").toLowerCase().includes(query)});
+if(!matches.length){$("saved").innerHTML='<p class="empty">No saved patterns match your search.</p>';return}
+$("saved").innerHTML=matches.map(function(item){var x=item.x,j=item.j;
+return '<div class="item"><div><b>'+esc(x.name)+'</b><div class="meta">'+x.pattern.length+' steps</div></div><div class="savedButtons"><button onclick="loadPattern('+j+')">Load</button><button onclick="openShare('+j+')">Export</button><button onclick="renamePattern('+j+')">Rename</button><button class="del" onclick="delPattern('+j+')">Delete</button></div></div>'}).join("")}
+function openReset(){var list=$("resetList"),unsaved=!curName;
+var current='<label class="resetItem'+(unsaved?"":" disabled")+'"><input type="checkbox" class="resetCheck" value="-1"'+(unsaved?"":" disabled")+'><span><b>Current unsaved pattern</b><div class="meta">'+(unsaved?P.length+' steps<br>Attempts: '+stats.attempts+' &nbsp; Completed: '+stats.completed+'<br>Best step: '+stats.bestStep+' &nbsp; Best time: '+fmt(stats.bestTime):"A saved pattern is currently loaded.")+'</div></span></label>';
+var savedList=saved.length?saved.map(function(x,j){var q=Object.assign(blankStats(),x.stats||{});
+return '<label class="resetItem"><input type="checkbox" class="resetCheck" value="'+j+'"><span><b>'+esc(x.name)+'</b><div class="meta">'+x.pattern.length+' steps<br>Attempts: '+q.attempts+' &nbsp; Completed: '+q.completed+'<br>Best step: '+q.bestStep+' &nbsp; Best time: '+fmt(q.bestTime)+'</div></span></label>'}).join(""):'<p class="empty">No saved patterns yet.</p>';
+list.innerHTML=current+savedList;
+$("resetModal").style.display="flex"}
+function closeReset(){$("resetModal").style.display="none"}
+function confirmReset(){var boxes=document.querySelectorAll(".resetCheck:checked");
+if(!boxes.length){showMessage("Select a pattern","Select at least one pattern whose stats you want to reset.");return}
+showConfirm("Reset stats","Reset stats for "+boxes.length+" pattern"+(boxes.length===1?"":"s")+"? This cannot be undone.","Reset",function(){
+boxes.forEach(function(box){var index=Number(box.value);
+if(index===-1){stats=blankStats();drawStats();return}
+var x=saved[index];if(!x)return;x.stats=blankStats();
+if(x.name.toLowerCase()===curName.toLowerCase()){stats=blankStats();drawStats()}});
+put("ichnosSavedPatterns",saved);closeReset();save()},true)}
+var shareIndex=-1;
+function b64url(bytes){var text="";bytes.forEach(function(b){text+=String.fromCharCode(b)});return btoa(text).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unb64url(text){var b=text.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";var raw=atob(b),bytes=[];for(var i=0;i<raw.length;i++)bytes.push(raw.charCodeAt(i));return bytes}
+function pushVarint(bytes,value){value=Math.max(0,Math.floor(value||0));do{var b=value%128;value=Math.floor(value/128);if(value)b|=128;bytes.push(b)}while(value)}
+function readVarint(bytes,state){var value=0,shift=0;while(state.i<bytes.length){var b=bytes[state.i++];value+=(b&127)*Math.pow(2,shift);if(!(b&128))return value;shift+=7}throw new Error("bad code")}
+function compressBytes(input){var out=[],i=0;
+while(i<input.length){var bestLength=0,bestOffset=0,start=Math.max(0,i-4096);
+for(var j=start;j<i;j++){var length=0;while(i+length<input.length&&length<258&&input[j+length]===input[i+length])length++;
+if(length>bestLength){bestLength=length;bestOffset=i-j}}
+if(bestLength>=4){out.push(1);pushVarint(out,bestOffset);pushVarint(out,bestLength);i+=bestLength}
+else{var literalStart=i;i++;
+while(i<input.length&&i-literalStart<258){var found=false;
+for(var k=Math.max(0,i-4096);k<i;k++){var l=0;while(i+l<input.length&&l<4&&input[k+l]===input[i+l])l++;if(l>=4){found=true;break}}
+if(found)break;i++}
+out.push(0);pushVarint(out,i-literalStart);for(var x=literalStart;x<i;x++)out.push(input[x])}}
+return out}
+function decompressBytes(input){var out=[],state={i:0};
+while(state.i<input.length){var tag=input[state.i++];
+if(tag===0){var length=readVarint(input,state);for(var i=0;i<length;i++){if(state.i>=input.length)throw new Error("bad code");out.push(input[state.i++])}}
+else if(tag===1){var offset=readVarint(input,state),matchLength=readVarint(input,state);
+if(!offset||offset>out.length)throw new Error("bad code");
+for(var j=0;j<matchLength;j++)out.push(out[out.length-offset])}
+else throw new Error("bad code")}
+return out}
+function encodeShare(data){var bytes=[],pattern=data.p,title=new TextEncoder().encode(data.n||"");
+pushVarint(bytes,pattern.length);
+for(var i=0;i<pattern.length;i+=8){var byte=0;for(var j=0;j<8;j++)if(pattern[i+j]==="R")byte|=1<<(7-j);bytes.push(byte)}
+bytes.push(title.length);title.forEach(function(b){bytes.push(b)});
+var notes=data.o!==undefined?new TextEncoder().encode(data.o||""):null;
+var compressed=notes?compressBytes(notes):null;
+var useCompressed=notes&&compressed.length<notes.length;
+var flags=(data.o!==undefined?1:0)|(data.s!==undefined?2:0)|(useCompressed?4:0);bytes.push(flags);
+if(data.o!==undefined){var stored=useCompressed?compressed:notes;pushVarint(bytes,stored.length);stored.forEach(function(b){bytes.push(b)})}
+if(data.s!==undefined){pushVarint(bytes,data.s.attempts);pushVarint(bytes,data.s.completed);pushVarint(bytes,data.s.bestStep);pushVarint(bytes,data.s.bestTime)}
+return "I1."+b64url(bytes)}
+function decodeShare(code){code=code.trim();if(code.indexOf("I1.")!==0)throw new Error("bad code");
+var bytes=unb64url(code.slice(3)),state={i:0},length=readVarint(bytes,state),pattern="";
+if(length<7||length>500)throw new Error("bad pattern");
+for(var i=0;i<length;i++){var byte=bytes[state.i+Math.floor(i/8)];if(byte===undefined)throw new Error("bad code");pattern+=(byte&(1<<(7-i%8)))?"R":"L"}
+state.i+=Math.ceil(length/8);
+var titleLength=bytes[state.i++],titleBytes=bytes.slice(state.i,state.i+titleLength);state.i+=titleLength;
+if(titleBytes.length!==titleLength)throw new Error("bad code");
+var data={n:new TextDecoder().decode(new Uint8Array(titleBytes)),p:pattern},flags=bytes[state.i++];
+if(flags&1){var notesLength=readVarint(bytes,state),notesBytes=bytes.slice(state.i,state.i+notesLength);state.i+=notesLength;
+if(notesBytes.length!==notesLength)throw new Error("bad code");
+if(flags&4)notesBytes=decompressBytes(notesBytes);
+data.o=new TextDecoder().decode(new Uint8Array(notesBytes))}
+if(flags&2)data.s={attempts:readVarint(bytes,state),completed:readVarint(bytes,state),bestStep:readVarint(bytes,state),bestTime:readVarint(bytes,state)};
+return data}
+function openShare(j){shareIndex=j; $("shareTitle").textContent="Export "+saved[j].name;$("shareNotes").checked=false;$("shareStats").checked=false;updateShareCode();$("shareModal").style.display="flex"}
+function openExportCurrent(){shareIndex=-2;$("shareTitle").textContent="Export "+(curName||$("pname").value.trim()||"Unsaved pattern");$("shareNotes").checked=false;$("shareStats").checked=false;updateShareCode();$("shareModal").style.display="flex"}
+function updateShareCode(){var x=shareIndex===-2?{name:curName||$("pname").value.trim()||"Unsaved pattern",pattern:P,notes:$("notes").value,stats:stats}:saved[shareIndex];if(!x)return;var data={n:x.name,p:x.pattern.join("")};
+if($("shareNotes").checked)data.o=x.notes||"";
+if($("shareStats").checked)data.s=Object.assign(blankStats(),x.stats||{});
+$("shareCode").value=encodeShare(data)}
+function closeShare(){$("shareModal").style.display="none"}
+function copyShare(){var b=$("copyShare"),text=$("shareCode").value;
+function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy Code"},1200)}
+function fb(){$("shareCode").select();try{document.execCommand("copy");ok()}catch(e){b.textContent="Copy failed"}}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,fb);else fb()}
+function importCode(){try{var codes=$("importCode").value.trim().split(/\s+/).filter(Boolean);
+if(!codes.length)throw new Error("empty");
+var imported=[];
+codes.forEach(function(code){var data=decodeShare(code);
+if(!data||typeof data.p!=="string"||!/^[LR]{7,500}$/.test(data.p))throw new Error("bad pattern");
+var name=(data.n||"Imported pattern").toString().trim().slice(0,40)||"Imported pattern",base=name,n=2;
+while(saved.some(function(x){return x.name.toLowerCase()===name.toLowerCase()}))name=base+" "+n++;
+var item={name:name,pattern:data.p.split(""),notes:typeof data.o==="string"?data.o:"",stats:data.s?Object.assign(blankStats(),data.s):blankStats()};
+saved.push(item);imported.push(item)});
+put("ichnosSavedPatterns",saved);drawSaved();$("importCode").value="";
+loadPattern(saved.length-imported.length);saveOpen=false;saveUI();
+$("st").textContent=imported.length===1?"Imported "+imported[0].name:"Imported "+imported.length+" patterns";$("st").className="done";save()}catch(e){showMessage("Invalid code","That is not a valid Ichnos code. Check that the whole code was copied.")}}
+function exportAll(){if(!saved.length){showMessage("Nothing to export","There are no saved patterns to export yet.");return}
+var text=saved.map(function(x){return encodeShare({n:x.name,p:x.pattern.join(""),o:x.notes||"",s:Object.assign(blankStats(),x.stats||{})})}).join("\n");
+function done(){$("st").textContent="Copied "+saved.length+" pattern code"+(saved.length===1?"":"s");$("st").className="done"}
+function fallback(){var area=document.createElement("textarea");area.value=text;document.body.appendChild(area);area.select();
+try{document.execCommand("copy");done()}catch(e){showMessage("Copy failed","Ichnos could not copy the codes. Try Export on one pattern instead.")}document.body.removeChild(area)}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(fallback);else fallback()}
+function renamePattern(j){var x=saved[j];if(!x)return;
+showPrompt("Rename pattern","Enter a new name for this saved pattern.",x.name,function(value){
+var newName=value.trim().slice(0,40);
+if(!newName){showMessage("Name required","Pattern name cannot be empty.");return}
+if(saved.some(function(y,k){return k!==j&&y.name.toLowerCase()===newName.toLowerCase()})){
+showMessage("Name already used","Another saved pattern already has that name.");return}
+var wasCurrent=curName.toLowerCase()===x.name.toLowerCase();x.name=newName;
+if(wasCurrent){curName=newName;name()}
+put("ichnosSavedPatterns",saved);drawSaved();save()})}
+function fmt(ms){if(!ms)return"--";var seconds=ms/1000;if(seconds<60)return seconds.toFixed(1)+"s";var minutes=Math.floor(seconds/60),rest=(seconds%60).toFixed(1);return minutes+"m "+rest+"s"}
+function drawStats(){$("stats").style.display=useStats?"block":"none";if(useStats)$("stats").innerHTML='<div class="statGrid"><div class="statCard"><div class="statLabel">Time</div><div class="statValue">'+fmt(elapsed)+'</div></div><div class="statCard"><div class="statLabel">Attempts</div><div class="statValue">'+stats.attempts+'</div></div><div class="statCard"><div class="statLabel">Completed</div><div class="statValue">'+stats.completed+'</div></div></div><div class="statGrid"><div class="statCard"><div class="statLabel">Best step</div><div class="statValue">'+stats.bestStep+'</div></div><div class="statCard"><div class="statLabel">Best time</div><div class="statValue">'+fmt(stats.bestTime)+'</div></div></div>'}
+function startTimer(){if(!useStats||timer)return;t0=Date.now()-elapsed;timer=setInterval(function(){elapsed=Date.now()-t0;drawStats()},100)}
+function stopTimer(){if(timer){clearInterval(timer);timer=null;elapsed=Date.now()-t0}}
+function resetTimer(){if(timer)clearInterval(timer);timer=null;t0=0;elapsed=0;drawStats()}
+function apply(){document.body.setAttribute("data-theme",theme);$("keyL").value=pair[0];$("keyR").value=pair[1];if(["LR","01","12","AB","XY","←→"].includes(pair))$("preset").value=pair;else $("preset").value="custom";$("statsOn").checked=useStats;$("theme").value=theme; $("lb").textContent=pair==="LR"?"LEFT":pair[0];$("rb").textContent=pair==="LR"?"RIGHT":pair[1];drawKey();drawStats()}
+function setUI(){$("setBox").style.display=setOpen?"block":"none";$("setT").textContent=setOpen?"Settings ▾":"Settings ▸"}
+function toggleSet(){setOpen=!setOpen;setUI();save()}
+function changePreset(){if($("preset").value==="custom"){$("keyL").focus();$("keyL").select();save();return}pair=$("preset").value;apply();save()}
+function changeKeys(){var a=$("keyL").value.trim().toUpperCase(),b=$("keyR").value.trim().toUpperCase();
+if(!/^\S$/.test(a)||!/^\S$/.test(b)||a===b){apply();$("st").textContent="Use two different characters";$("st").className="fail";return}
+pair=a+b;apply();save()}
+function changeStats(){useStats=$("statsOn").checked;if(!useStats)resetTimer();apply();save()}
+function changeTheme(){theme=$("theme").value;apply();save()}
+function openKb(){try{$("phone").focus({preventScroll:true})}catch(e){$("phone").focus()}}
+function kbInput(x){var v=x.value;x.value="";if(!v)return;var k=v.charAt(v.length-1).toUpperCase();if(k===pair[0])choose("L");else if(k===pair[1])choose("R")}
+function kbKey(e){if(e.ctrlKey||e.metaKey||e.altKey)return;var k=e.key==="ArrowLeft"?"←":e.key==="ArrowRight"?"→":e.key.toUpperCase();if(k===pair[0]){e.preventDefault();choose("L")}else if(k===pair[1]){e.preventDefault();choose("R")}}
+document.onkeydown=function(e){var tag=document.activeElement.tagName;if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;kbKey(e)};
+saved=get("ichnosSavedPatterns",[]);drawSaved();if(!load()){apply();setUI();make()}
+</script></body></html>
