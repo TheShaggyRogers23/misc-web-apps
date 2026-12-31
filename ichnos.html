@@ -61,12 +61,96 @@ body[data-theme=violet] .del{background:#6d2438}
 #notes{display:block}
 body[data-theme=pink]{--b:#21101a;--p:#301827;--l:#55243d;--t:#fff0f7;--m:#e3b7cc;--i:#1b0d16;--u:#472338;--c:#8a2f5f;--k:#180b13}
 body[data-theme=pink] .del{background:#7a2438}
+.item.flash{outline:2px solid var(--c);outline-offset:-2px;border-radius:12px;background:var(--k)}
 #key{touch-action:auto;user-select:none;-webkit-user-select:none}.keyStep{display:inline-block;min-width:24px;text-align:center;border-radius:6px;padding:1px 2px;cursor:pointer}.keyStep.hl{background:var(--c);color:#fff}.keyHint{color:var(--m);font:13px Arial;margin-top:10px}#copy{margin-top:14px}#hlBtn{margin-top:14px;margin-left:8px}#hlBtn.active{background:var(--c);color:#fff}#key.hlMode{touch-action:none}
+.row input[type=checkbox]{appearance:none;-webkit-appearance:none;width:52px;height:30px;flex:0 0 auto;border-radius:99px;background:var(--u);border:1px solid var(--l);position:relative;cursor:pointer;transition:background .18s ease,border-color .18s ease}
+.row input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--m);transition:transform .18s ease,background .18s ease}
+.row input[type=checkbox]:checked{background:var(--c);border-color:var(--c)}
+.row input[type=checkbox]:checked::after{transform:translateX(22px);background:#fff}
+.statCard{padding:7px 5px}.statLabel{font-size:11px}.statValue{font-size:16px;margin-top:1px}
+#stats{margin-top:10px}.statGrid{gap:7px}.statGrid+.statGrid{margin-top:7px}
+#st{margin:10px 0 0;min-height:26px}.choices{margin:6px 0 14px}.choice{padding:30px 10px}
+.controls{margin-bottom:10px}.sub{margin-bottom:13px}#cur{margin-top:12px}
+@media(max-width:520px){body{padding:10px}.app{padding:18px 16px}h1{font-size:31px}.choice{font-size:27px;padding:28px 8px}}
+body{padding:20px}.app{padding:28px 24px}
+h1{margin-bottom:8px}.sub{margin-bottom:22px;line-height:1.45}
+.controls{margin-bottom:18px}.controls>*{margin:6px}
+.wrap{margin:22px 0 14px}#cur{margin-top:16px;padding:9px 18px}
+#stats{margin-top:16px}.statGrid{gap:10px}.statGrid+.statGrid{margin-top:10px}
+.statCard{padding:11px 7px}.statLabel{font-size:12px}.statValue{font-size:18px;margin-top:3px}
+#st{margin:16px 0 4px;min-height:30px}#cnt{margin-bottom:18px}
+.choices{margin:10px 0 22px}.choice{padding:36px 10px}
+.toggle.big,.sectionToggle{margin-top:20px;padding:17px 16px}
+#setBox{padding:20px}.row{padding:13px 0}.settingGroup{margin:24px 0 6px}
+.actionGroup{padding:19px}.saveBox{gap:17px}
+@media(max-width:520px){body{padding:12px}.app{padding:24px 18px}.choice{padding:34px 8px}}
+.dividerWrap{padding:26px 0 8px}
+#saveT,#sT,#setT{margin-top:18px;padding:18px;border:1px solid var(--l);border-radius:16px;background:var(--k)}
+#saveBox,#savedWrap,#setBox{margin-top:12px;padding:18px;border:1px solid var(--l);border-radius:16px;background:var(--k)}
+#saveBox{gap:16px}
+#savedWrap .item:first-child{border-top:0}
+@media(max-width:520px){#saveT,#sT,#setT{padding:17px 16px}#saveBox,#savedWrap,#setBox{padding:16px}}
+#saveT.open,#sT.open,#setT.open{border-bottom-left-radius:0;border-bottom-right-radius:0}
+#saveBox,#savedWrap,#setBox{margin-top:0;border-top:0;border-top-left-radius:0;border-top-right-radius:0}
+.settingGroup{margin:28px 0 10px;padding:8px 11px;border-left:4px solid var(--c);border-radius:0 9px 9px 0;background:var(--u);color:var(--t);font-size:15px;letter-spacing:1.4px}
+.settingGroup:first-child{margin-top:2px}
+body{padding-bottom:72px}
+@media(max-width:520px){body{padding-bottom:72px}}
+.bottomSpacer{height:120px}
+.bottomSpacer{margin-top:26px;border-radius:16px;opacity:.55;background-image:radial-gradient(circle at 8px 8px,var(--c) 2px,transparent 2.5px),radial-gradient(circle at 32px 32px,var(--m) 2px,transparent 2.5px);background-size:48px 48px;background-position:0 0,0 0}
+.bottomSpacer{opacity:.5;background-image:repeating-linear-gradient(45deg,var(--c) 0 2px,transparent 2px 18px),repeating-linear-gradient(-45deg,var(--m) 0 1px,transparent 1px 18px);background-size:auto;background-position:0 0}
+body{background-image:repeating-linear-gradient(45deg,color-mix(in srgb,var(--c) 13%,transparent) 0 2px,transparent 2px 22px),repeating-linear-gradient(-45deg,color-mix(in srgb,var(--m) 10%,transparent) 0 1px,transparent 1px 22px)}
+.bottomSpacer{background:none;opacity:1;border-radius:0;margin-top:0}
+body{background-image:none}
+.bottomSpacer{margin-top:26px;border-radius:0;opacity:.65;background-image:linear-gradient(to bottom,var(--c) 0 1px,transparent 1px 16px,var(--c) 16px 18px,transparent 18px 34px,var(--c) 34px 37px,transparent 37px 54px,var(--c) 54px 58px,transparent 58px 76px,var(--c) 76px 81px,transparent 81px 100px,var(--c) 100px 106px,transparent 106px 120px);background-size:100% 100%}
+.bottomSpacer{background:none;opacity:1}
+body{padding-bottom:20px}
+@media(max-width:520px){body{padding-bottom:12px}}
+body{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.app{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+@media(max-width:520px){body{padding-bottom:calc(12px + env(safe-area-inset-bottom))}.app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
+body{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.app{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+@media(max-width:520px){body{padding-bottom:calc(6px + env(safe-area-inset-bottom))}.app{padding-bottom:calc(16px + env(safe-area-inset-bottom))}}
+body{padding-bottom:env(safe-area-inset-bottom)}
+.app{padding-bottom:12px}
+@media(max-width:520px){body{padding-bottom:env(safe-area-inset-bottom)}.app{padding-bottom:10px}}
+body{padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+.app{padding-bottom:16px}
+@media(max-width:520px){body{padding-bottom:calc(4px + env(safe-area-inset-bottom))}.app{padding-bottom:14px}}
+.controls{display:flex;flex-direction:column;align-items:center;gap:12px}
+.controlRow{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:nowrap}
+.controls>*{margin:0}
+#key.hlMode{touch-action:auto}
+#key.hlMode .keyStep{touch-action:none}
+#eraseBtn{float:right;margin-top:14px}
+.keyStep.pickStart{background:#2e9e5b;color:#fff}.keyStep.pickEnd{background:#c0392b;color:#fff}.keyStep.pickRange{background:color-mix(in srgb,var(--c) 45%,transparent);color:#fff}
+.pickBar{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pickHint{color:var(--m);font-size:14px;width:100%}
+.pickBar{margin:0 0 16px;padding:14px;border:1px solid var(--l);border-radius:12px;background:var(--u)}.pickHint{color:var(--t);font-size:16px;font-weight:bold;margin-bottom:12px}
+.keyStep.pickRange.hl{background:var(--c);color:#fff;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 55%,#fff)}
+.keyStep.pickStart.hl,.keyStep.pickEnd.hl{box-shadow:inset 0 0 0 3px var(--c)}
+.choice{transition:filter .12s ease,transform .12s ease,background .12s ease}.choice.replayHit{filter:brightness(1.55);transform:scale(.97)}.choice.replayWrong{background:#c0392b!important;filter:brightness(1.2);transform:scale(.97)}
+.keyStep.replayCurrent{background:#fff;color:#111;box-shadow:0 0 0 3px var(--c)}.keyStep.replayWrongStep{background:#c0392b;color:#fff;box-shadow:0 0 0 3px #c0392b}
+#customModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;align-items:center;justify-content:center;padding:18px}
+#restoreModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;align-items:center;justify-content:center;padding:18px}
+#resetModal .resetButtons{position:sticky;bottom:0;background:var(--p);padding:14px 0 2px;margin-top:14px;z-index:2}
+#resetModal .resetButtons{bottom:-24px;margin:14px -24px -24px;padding:14px 24px 24px;border-top:1px solid var(--l);box-shadow:0 -12px 18px rgba(0,0,0,.25)}
+#cur.unsaved{border-style:solid}
+.wrap{margin:0}#cur{margin-top:18px}
+#saved.scrollList{max-height:780px;overflow-y:auto;padding-right:6px;scrollbar-gutter:stable}
+.item.loaded{box-shadow:inset 3px 0 0 var(--c);background:var(--k);padding-left:12px;padding-right:12px;border-radius:10px}.loadedTag{color:var(--c);font-size:13px;font-weight:bold;margin-left:8px}
+.statGrid.practiceStats{grid-template-columns:1fr}
+#reorderModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;align-items:center;justify-content:center;padding:18px}
+.savedTop{display:flex;gap:8px;margin-bottom:6px}.savedTop input{flex:1;min-width:0}
+#reorderList{max-height:280px;overflow-y:auto;border:1px solid var(--l);border-radius:12px}
+.reorderRow{display:flex;align-items:center;gap:12px;height:56px;padding:0 14px;background:var(--k);border-bottom:1px solid var(--l);font-weight:bold}
+.reorderRow:last-child{border-bottom:0}.reorderRow.dragging{opacity:.65;background:var(--p)}
+.dragHandle{font-size:24px;color:var(--m);cursor:grab;touch-action:none;padding:10px 4px;user-select:none;-webkit-user-select:none}
 </style></head>
 <body><main class="app">
 <h1>ICHNOS</h1><div class="sub">Left or right. One mistake sends you back.</div>
-<div class="controls"><label>Length <input id="len" type="number" min="7" max="500" value="50" oninput="save()"></label> <button onclick="make()">New Pattern</button><button id="see" onclick="toggleKey()">See Pattern</button><button onclick="restart('Restarted')">Restart</button></div>
-<div class="wrap"><div id="bar"></div></div><div id="cur">Unsaved pattern</div><div id="stats"></div><div id="st">Ready</div><div id="cnt">0 / 50</div>
+<div class="controls"><div class="controlRow"><label>Length <input id="len" type="number" min="7" max="500" value="50" oninput="save()"></label><button onclick="make()">New Pattern</button></div><div class="controlRow"><button id="see" onclick="toggleKey()">See Pattern</button><button onclick="restart('Restarted')">Restart</button></div></div>
+<div class="wrap" id="progressWrap"><div id="bar"></div></div><div class="divider" id="progressDivider" style="display:none"></div><div id="cur">Unsaved pattern</div><div id="stats"></div><div id="st">Ready</div><div id="cnt">0 / 50</div>
 <div class="choices"><button class="choice" id="lb" onclick="choose('L')">LEFT</button><button class="choice" id="rb" onclick="choose('R')">RIGHT</button></div>
 <div class="left"><button class="toggle" id="nT" onclick="toggleNotes()">Notes ▸</button><div class="box" id="nBox"><textarea id="notes" rows="1" placeholder="Notes for this pattern" oninput="notesChanged()"></textarea></div></div>
 <div id="key"></div><div class="dividerWrap"><div class="divider"></div></div><input id="phone" autocomplete="off" onkeydown="kbKey(event)" oninput="kbInput(this)">
@@ -78,10 +162,11 @@ body[data-theme=pink] .del{background:#7a2438}
 <div class="actionGroup"><h3>Import</h3>
 <div class="importBox"><textarea id="importCode" placeholder="Paste an Ichnos code"></textarea>
 <button class="fullBtn" onclick="importCode()">Import Pattern</button></div></div>
+<div class="actionGroup"><h3>Custom pattern</h3><button class="fullBtn" onclick="openCustom()">Create Custom Pattern</button></div>
 <div class="actionGroup"><h3>Backup</h3>
-<button class="fullBtn" onclick="exportAll()">Export All Patterns</button></div>
+<div class="actionButtons"><button onclick="downloadBackup()">Download Backup</button><button onclick="$('backupFile').click()">Restore Backup</button></div><input id="backupFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(this)"></div>
 </div></div>
-<button class="toggle big" id="sT" onclick="toggleSaved()">Saved patterns ▸</button><div class="box" id="savedWrap"><input id="savedSearch" placeholder="Search saved patterns" oninput="drawSaved()" style="width:100%;margin-bottom:6px"><div id="saved"></div></div>
+<button class="toggle big" id="sT" onclick="toggleSaved()">Saved patterns ▸</button><div class="box" id="savedWrap"><div class="savedTop"><input id="savedSearch" placeholder="Search saved patterns" oninput="drawSaved()"><button onclick="openReorder()">Reorder</button></div><div id="saved"></div></div>
 <button class="toggle big" id="setT" onclick="toggleSet()">Settings ▸</button><div class="box" id="setBox">
 <div class="settingGroup">Choices</div>
 <div class="row"><label>Choice presets</label><select id="preset" onchange="changePreset()"><option value="LR">L / R</option><option value="01">0 / 1</option><option value="12">1 / 2</option><option value="AB">A / B</option><option value="XY">X / Y</option><option value="←→">← / →</option><option value="custom">Custom</option></select><div class="hint">For Custom, enter your two characters in Keyboard inputs below.</div></div>
@@ -90,12 +175,25 @@ body[data-theme=pink] .del{background:#7a2438}
 <div class="settingGroup">Stats</div>
 <div class="row"><label>Use stats and timer</label><input id="statsOn" type="checkbox" onchange="changeStats()"></div>
 <div class="row"><label>Reset stats</label><button onclick="openReset()">Reset Stats</button></div>
+<div class="row"><label>Step count and progress bar</label><input id="progressOn" type="checkbox" onchange="changeProgress()"></div>
+<div class="settingGroup">Practice</div>
+<div class="row"><label>Practice section</label><span><button id="practiceBtn" onclick="startPicking()">Choose Section</button> <button id="practiceClear" onclick="clearPractice()">Clear</button></span></div>
+<div class="hint" id="practiceInfo">Full pattern</div>
+<div class="row"><label>Last attempt</label><button id="replayBtn" onclick="showReplay()">Show Last Attempt</button></div>
 <div class="settingGroup">Feedback</div>
 <div class="row"><label>Vibration intensity</label><select id="vibrationLevel" onchange="changeVibration()"><option value="off">Off</option><option value="light">Light</option><option value="medium">Medium</option><option value="strong">Strong</option></select></div>
 <div class="settingGroup">Appearance</div>
+<div class="row"><label>UI scale</label><select id="uiScale" onchange="changeScale()"><option value="small">Small</option><option value="normal">Normal</option><option value="large">Large</option></select></div>
 <div class="row"><label>Color theme</label><select id="theme" onchange="changeTheme()"><option value="midnight">Midnight</option><option value="light">Light</option><option value="red">Red</option><option value="orange">Orange</option><option value="yellow">Yellow</option><option value="green">Green</option><option value="blue">Blue</option><option value="indigo">Indigo</option><option value="violet">Violet</option><option value="pink">Pink</option></select></div></div>
 </main>
-<div id="resetModal"><div class="resetPanel"><h2>Reset stats</h2><p class="empty">Select the patterns whose stats you want to reset.</p><div id="resetList"></div>
+<div id="customModal"><div class="resetPanel"><h2>Custom pattern</h2><p class="empty">Type or paste L and R steps, or build it with the buttons.</p>
+<textarea id="customPattern" placeholder="Type or paste L and R steps" oninput="customUI()" style="width:100%"></textarea>
+<div class="hint" id="customCount">0 steps</div>
+<div class="actionButtons"><button onclick="customAdd('L')">Add L</button><button onclick="customAdd('R')">Add R</button></div>
+<div class="actionButtons"><button onclick="customBack()">Backspace</button><button onclick="customClear()">Clear</button></div>
+<div class="resetButtons"><button onclick="closeCustom()">Cancel</button><button onclick="createCustom()">Create</button></div></div></div>
+<div id="restoreModal"><div class="resetPanel"><h2>Restore backup</h2><p class="empty" id="restoreText"></p><div class="actionButtons"><button onclick="finishRestore(false)">Merge</button><button class="del" onclick="finishRestore(true)">Replace</button></div><div class="resetButtons"><button onclick="closeRestore()">Cancel</button></div></div></div>
+<div id="reorderModal"><div class="resetPanel"><h2>Reorder saved patterns</h2><p class="empty">Use the arrows to move a pattern.</p><div id="reorderList"></div><div class="resetButtons"><button onclick="closeReorder()">Cancel</button><button onclick="finishReorder()">Done</button></div></div></div><div id="resetModal"><div class="resetPanel"><h2>Reset stats</h2><p class="empty">Select the patterns whose stats you want to reset.</p><input id="resetSearch" placeholder="Search patterns" oninput="filterReset()" style="width:100%;margin-bottom:6px"><div id="resetList"></div><p class="empty" id="resetNoMatch" style="display:none">No patterns match your search.</p>
 <div class="resetButtons"><button onclick="closeReset()">Cancel</button><button class="del" onclick="confirmReset()">Confirm Reset</button></div></div></div>
 <div id="duplicateModal"><div class="resetPanel"><h2>Name already used</h2>
 <p class="empty" id="duplicateText"></p>
@@ -111,25 +209,36 @@ body[data-theme=pink] .del{background:#7a2438}
 <label><input type="checkbox" id="shareStats" onchange="updateShareCode()"> Include stats</label></div>
 <textarea id="shareCode" readonly></textarea>
 <div class="resetButtons"><button onclick="closeShare()">Close</button><button id="copyShare" onclick="copyShare()">Copy Code</button></div></div></div>
-<script> var P=[],i=0,done=false,show=false,nOpen=false,sOpen=false,setOpen=false,saveOpen=false,pair="LR",useStats=true,vibrationLevel="off",theme="midnight",curName="",saved=[],highlights=[],hlActive=false,hlStart=null,hlEnd=null,hlMode=true,stats={attempts:0,completed:0,bestStep:0,bestTime:0},t0=0,elapsed=0,timer=null;
+<script> var P=[],i=0,done=false,show=false,nOpen=false,sOpen=false,setOpen=false,saveOpen=false,pair="LR",useStats=true,showProgress=true,uiScale="normal",vibrationLevel="off",theme="midnight",curName="",saved=[],highlights=[],hlActive=false,hlStart=null,hlEnd=null,hlMode=true,stats={attempts:0,completed:0,bestStep:0,bestTime:0},practiceStart=null,practiceEnd=null,practiceAttempts=0,attemptInputs=[],attemptStart=0,failedLock=false,lastAttempt=[],replaying=false,replayTimers=[],replayTick=null,replaySaved=null,picking=false,pickA=null,pickB=null,pickWasShow=false,pickScroll=0,t0=0,elapsed=0,timer=null;
 function $(id){return document.getElementById(id)}
 function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function blankStats(){return{attempts:0,completed:0,bestStep:0,bestTime:0}}
 function storeStats(){saved.forEach(function(x){if(x.name.toLowerCase()===curName.toLowerCase()){x.stats=Object.assign({},stats);put("ichnosSavedPatterns",saved)}})}
-function save(){put("ichnosCurrentState",{p:P,i:i,d:done,k:show,n:nOpen,s:sOpen,e:setOpen,l:pair,u:useStats,b:vibrationLevel,t:theme,c:curName,o:$("notes").value,g:$("len").value,m:$("pname").value,a:$("st").textContent,q:stats,v:saveOpen,h:highlights,y:hlActive})}
-function load(){var s=get("ichnosCurrentState",null);if(!s||!Array.isArray(s.p)||!s.p.length)return false; P=s.p;i=Math.min(Math.max(s.i||0,0),P.length);done=!!s.d;show=!!s.k;nOpen=!!s.n;sOpen=!!s.s;setOpen=!!s.e;pair=s.l||"LR";useStats=!!s.u;vibrationLevel=["off","light","medium","strong"].includes(s.b)?s.b:"off";theme=s.t==="forest"?"green":(s.t||"midnight");curName=s.c||"";stats=s.q||stats;saveOpen=!!s.v;highlights=Array.isArray(s.h)?s.h:[];hlActive=!!s.y; $("len").value=s.g||P.length;$("pname").value=s.m||"";$("notes").value=s.o||"";$("st").textContent=s.a||"Ready"; drawKey();name();prog();notesUI();savedUI();setUI();saveUI();apply();keyUI();sizeNotes();return true}
-function make(){var n=parseInt($("len").value,10)||50;n=Math.min(500,Math.max(7,n));$("len").value=n;P=[]; for(var x=0;x<n;x++)P.push(Math.random()<.5?"L":"R");curName="";highlights=[];stats=blankStats();$("notes").value="";$("pname").value="";nOpen=false;notesUI();sizeNotes();restart("New pattern");drawStats();drawKey();name();save()}
-function restart(m){i=0;done=false;resetTimer();$("st").textContent=m||"Ready";$("st").className="";prog();save()}
-function prog(){$("cnt").textContent=i+" / "+P.length;$("bar").style.width=P.length?i/P.length*100+"%":"0%"}
+function save(){put("ichnosCurrentState",{p:P,i:i,d:done,k:show,n:nOpen,s:sOpen,e:setOpen,l:pair,u:useStats,b:vibrationLevel,t:theme,c:curName,o:$("notes").value,g:$("len").value,m:$("pname").value,a:$("st").textContent,q:stats,v:saveOpen,h:highlights,y:hlActive,r:showProgress,z:uiScale,ps:practiceStart,pe:practiceEnd})}
+function load(){var s=get("ichnosCurrentState",null);if(!s||!Array.isArray(s.p)||!s.p.length)return false; P=s.p;i=Math.min(Math.max(s.i||0,0),P.length);done=!!s.d;show=!!s.k;nOpen=!!s.n;sOpen=!!s.s;setOpen=!!s.e;pair=s.l||"LR";useStats=!!s.u;showProgress=s.r!==false;uiScale=["small","normal","large"].includes(s.z)?s.z:"normal";vibrationLevel=["off","light","medium","strong"].includes(s.b)?s.b:"off";theme=s.t==="forest"?"green":(s.t||"midnight");curName=s.c||"";stats=s.q||stats;saveOpen=!!s.v;highlights=Array.isArray(s.h)?s.h:[];hlActive=!!s.y;practiceStart=Number.isInteger(s.ps)?s.ps:null;practiceEnd=Number.isInteger(s.pe)?s.pe:null; $("len").value=s.g||P.length;$("pname").value=s.m||"";$("notes").value=s.o||"";$("st").textContent=s.a||"Ready"; drawKey();name();prog();practiceUI();replayUI();notesUI();savedUI();setUI();saveUI();apply();keyUI();sizeNotes();return true}
+function make(){var n=parseInt($("len").value,10)||50;n=Math.min(500,Math.max(7,n));$("len").value=n;P=[]; for(var x=0;x<n;x++)P.push(Math.random()<.5?"L":"R");curName="";highlights=[];practiceStart=practiceEnd=null;lastAttempt=[];stats=blankStats();$("notes").value="";$("pname").value="";nOpen=false;notesUI();sizeNotes();restart("New pattern");drawStats();drawKey();name();drawSaved();save()}
+function restart(m){if(replaying){showReplay(true);return}i=practiceStart===null?0:practiceStart;done=false;failedLock=false;attemptInputs=[];attemptStart=0;resetTimer();$("st").textContent=m||"Ready";$("st").className="";prog();save()}
+function prog(){var a=practiceStart===null?0:practiceStart,b=practiceEnd===null?P.length-1:practiceEnd,n=Math.max(1,b-a+1),doneSteps=Math.max(0,Math.min(n,i-a));$("cnt").textContent=doneSteps+" / "+n;$("bar").style.width=doneSteps/n*100+"%"}
 function name(){$("cur").textContent=curName||"Unsaved pattern";$("cur").className=curName?"":"unsaved"}
 function buzz(wrong){if(vibrationLevel==="off"||!navigator.vibrate)return;var ms=vibrationLevel==="light"?(wrong?120:35):vibrationLevel==="medium"?(wrong?150:50):(wrong?220:80);navigator.vibrate(ms)}
-function choose(side){if(done)return;var st=$("st"); if(side===P[i]){buzz(false);if(i===0)startTimer();i++;if(i>stats.bestStep){stats.bestStep=i;storeStats()}prog(); if(i>=P.length){done=true;stopTimer();stats.attempts++;stats.completed++;if(!stats.bestTime||elapsed<stats.bestTime)stats.bestTime=elapsed;storeStats();drawStats();st.textContent="Pattern complete";st.className="done"}else{st.textContent="Good";st.className=""}} else{buzz(true);var f=i+1;stats.attempts++;storeStats();restart("Wrong at "+f+". Back to start.");st.className="fail";drawStats()}save()}
+function choose(side){if(done||picking||replaying||failedLock)return;var now=Date.now();if(!attemptInputs.length)attemptStart=now;attemptInputs.push({s:side,t:now-attemptStart,ok:side===P[i],idx:i});var st=$("st"),a=practiceStart===null?0:practiceStart,b=practiceEnd===null?P.length-1:practiceEnd,practice=practiceStart!==null; if(side===P[i]){buzz(false);if(i===a)startTimer();i++;if(!practice&&i>stats.bestStep){stats.bestStep=i;storeStats()}prog(); if(i>b){done=true;stopTimer();if(!practice){stats.attempts++;stats.completed++;if(!stats.bestTime||elapsed<stats.bestTime)stats.bestTime=elapsed;storeStats();drawStats()}lastAttempt=attemptInputs.slice();replayUI();if(practice){practiceAttempts++;drawStats()}if(practice)st.innerHTML='Section complete. Retry? <button onclick="retryYes()">Yes</button>';else st.textContent="Pattern complete";st.className="done"}else{st.textContent="Good";st.className=""}} else{buzz(true);lastAttempt=attemptInputs.slice();replayUI();if(practice){practiceAttempts++;drawStats()}var f=i+1;if(!practice){stats.attempts++;storeStats()}restart(showProgress?"Wrong at "+f+". Back to start.":"Wrong. Back to start.");failedLock=true;st.innerHTML=(showProgress?"Wrong at "+f+". Back to start.":"Wrong. Back to start.")+' Retry? <button onclick="retryYes()">Yes</button>';st.className="fail";drawStats()}save()}
 function keyRows(){var a=P.map(function(x){return x==="L"?pair[0]:pair[1]}),g=[];for(var x=0;x<a.length;x+=10)g.push(a.slice(x,x+10).join(" "));return g}
 function isHl(x){return highlights.some(function(r){return x>=r[0]&&x<=r[1]})}
 function cleanHl(){highlights=highlights.map(function(r){return[Math.max(0,Math.min(r[0],r[1])),Math.min(P.length-1,Math.max(r[0],r[1]))]}).filter(function(r){return r[0]<=r[1]}).sort(function(a,b){return a[0]-b[0]});var out=[];highlights.forEach(function(r){var last=out[out.length-1];if(last&&r[0]<=last[1]+1)last[1]=Math.max(last[1],r[1]);else out.push(r)});highlights=out}
 function storeHl(){saved.forEach(function(x){if(x.name.toLowerCase()===curName.toLowerCase()){x.highlights=JSON.parse(JSON.stringify(highlights));put("ichnosSavedPatterns",saved)}})}
-function drawKey(){cleanHl();var rows=[];for(var y=0;y<P.length;y+=10){var row="";for(var x=y;x<Math.min(y+10,P.length);x++){var label=P[x]==="L"?pair[0]:pair[1];row+='<span class="keyStep'+(isHl(x)?" hl":"")+'" data-i="'+x+'">'+label+'</span>'}rows.push(row)}$("key").className=hlActive?"hlMode":"";$("key").innerHTML=rows.join("<br>")+'<br><button onclick="copyKey()" id="copy">Copy Key</button><button onclick="toggleHl()" id="hlBtn" class="'+(hlActive?"active":"")+'" aria-label="Highlight" title="Highlight"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 3l8 8-7.5 7.5H7L3.5 15 13 3z" fill="currentColor"/><path d="M10.5 5.5l8 8" stroke="var(--k)" stroke-width="2"/><path d="M3 21h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>';document.querySelectorAll(".keyStep").forEach(function(el){el.onpointerdown=function(e){if(!hlActive)return;e.preventDefault();hlStart=hlEnd=parseInt(el.dataset.i,10);hlMode=!isHl(hlStart);paintHl()};el.onpointerenter=function(){if(hlActive&&hlStart!==null){hlEnd=parseInt(el.dataset.i,10);paintHl()}}})}
+function drawKey(){cleanHl();var rows=[];for(var y=0;y<P.length;y+=10){var row="";for(var x=y;x<Math.min(y+10,P.length);x++){var label=P[x]==="L"?pair[0]:pair[1];var pc=picking?(x===pickA?" pickStart":x===pickB?" pickEnd":(pickA!==null&&pickB!==null&&x>Math.min(pickA,pickB)&&x<Math.max(pickA,pickB)?" pickRange":"")):(practiceStart!==null?(x===practiceStart?" pickStart":x===practiceEnd?" pickEnd":(x>practiceStart&&x<practiceEnd?" pickRange":"")):"");row+='<span class="keyStep'+(isHl(x)?" hl":"")+pc+'" data-i="'+x+'">'+label+'</span>'}rows.push(row)}$("key").className=hlActive?"hlMode":"";$("key").innerHTML=(picking?'<div class="pickBar"><div class="pickHint">'+(pickA===null?"Tap the first step of the section.":pickB===null?"Tap the last step of the section.":"Section: steps "+(Math.min(pickA,pickB)+1)+" to "+(Math.max(pickA,pickB)+1)+". Tap a marked step to redo it.")+'</div><button onclick="confirmPicking()" '+(pickA===null||pickB===null?"disabled":"")+'>Confirm</button> <button onclick="cancelPicking()">Cancel</button></div>':"")+rows.join("<br>")+'<br><button onclick="copyKey()" id="copy">Copy Key</button><button onpointerdown="event.preventDefault()" onclick="toggleHl()" id="hlBtn" class="'+(hlActive?"active":"")+'" aria-label="Highlight" title="Highlight"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 3l8 8-7.5 7.5H7L3.5 15 13 3z" fill="currentColor"/><path d="M10.5 5.5l8 8" stroke="var(--k)" stroke-width="2"/><path d="M3 21h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button><button onpointerdown="event.preventDefault()" onclick="clearHighlights()" id="eraseBtn" aria-label="Remove all highlights" title="Remove all highlights"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.2 3.8l4 4L12 16H8.2L4.6 12.4 16.2 3.8z" fill="currentColor"/><path d="M3 21h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>';document.querySelectorAll(".keyStep").forEach(function(el){el.onpointerdown=function(e){if(picking){e.preventDefault();pickStep(parseInt(el.dataset.i,10));return}if(!hlActive)return;e.preventDefault();hlStart=hlEnd=parseInt(el.dataset.i,10);hlMode=!isHl(hlStart);paintHl()};el.onpointerenter=function(){if(hlActive&&hlStart!==null){hlEnd=parseInt(el.dataset.i,10);paintHl()}}})}
+function retryYes(){done=false;i=practiceStart===null?0:practiceStart;failedLock=false;attemptInputs=[];attemptStart=0;elapsed=0;resetTimer();drawStats();$("st").textContent="Ready";$("st").className="";prog();save()}
+function replayUI(){var b=$("replayBtn");if(b)b.disabled=!lastAttempt.length}
+function showReplay(force){if(!lastAttempt.length||(replaying&&!force))return;replayTimers.forEach(clearTimeout);replayTimers=[];if(replayTick)clearInterval(replayTick);document.querySelectorAll(".choice,.keyStep").forEach(function(el){el.classList.remove("replayHit");el.classList.remove("replayWrong");el.classList.remove("replayCurrent");el.classList.remove("replayWrongStep")});if(!replaying||!replaySaved)replaySaved={status:$("st").innerHTML,statusClass:$("st").className,wasShow:show,oldElapsed:elapsed};replaying=true;var status=replaySaved.status,statusClass=replaySaved.statusClass,wasShow=replaySaved.wasShow,oldElapsed=replaySaved.oldElapsed;show=true;keyUI();drawKey();document.querySelector(".choices").scrollIntoView({behavior:"smooth",block:"center"});var replayStart=Date.now()+450;var tick=replayTick=setInterval(function(){var ms=Math.max(0,Date.now()-replayStart);elapsed=ms;drawStats();$("st").textContent=useStats?"Replaying last attempt":"Replaying last attempt  "+fmt(ms);$("st").className=""},50);lastAttempt.forEach(function(x){replayTimers.push(setTimeout(function(){var b=$(x.s==="L"?"lb":"rb");b.classList.add(x.ok?"replayHit":"replayWrong");setTimeout(function(){b.classList.remove("replayHit");b.classList.remove("replayWrong")},180);document.querySelectorAll(".keyStep").forEach(function(el){el.classList.remove("replayCurrent");el.classList.remove("replayWrongStep");if(parseInt(el.dataset.i,10)===x.idx)el.classList.add(x.ok?"replayCurrent":"replayWrongStep")})},450+x.t))});var total=450+(lastAttempt.length?lastAttempt[lastAttempt.length-1].t:0)+900;replayTimers.push(setTimeout(function(){clearInterval(tick);replayTick=null;replayTimers=[];replaySaved=null;elapsed=oldElapsed;drawStats();document.querySelectorAll(".keyStep").forEach(function(el){el.classList.remove("replayCurrent");el.classList.remove("replayWrongStep")});show=wasShow;keyUI();$("st").innerHTML=status;$("st").className=statusClass;replaying=false},total))}
+function practiceUI(){var info=$("practiceInfo"),clear=$("practiceClear");if(!info)return;info.textContent=practiceStart===null?"Full pattern":"Steps "+(practiceStart+1)+" to "+(practiceEnd+1);clear.style.display=practiceStart===null?"none":""}
+function startPicking(){picking=true;pickA=practiceStart;pickB=practiceEnd;pickWasShow=show;pickScroll=window.scrollY;show=true;keyUI();drawKey();setTimeout(function(){$("key").scrollIntoView({behavior:"smooth",block:"center"})},50)}
+function pickStep(x){if(x===pickA)pickA=null;else if(x===pickB)pickB=null;else if(pickA===null)pickA=x;else if(pickB===null)pickB=x;else pickA=x;drawKey()}
+function finishPicking(){picking=false;show=pickWasShow;keyUI();drawKey();practiceUI()}
+function confirmPicking(){if(pickA===null||pickB===null)return;practiceStart=Math.min(pickA,pickB);practiceEnd=Math.max(pickA,pickB);practiceAttempts=0;restart("Practice steps "+(practiceStart+1)+" to "+(practiceEnd+1));finishPicking();setOpen=false;setUI();save();window.scrollTo({top:0,behavior:"smooth"})}
+function cancelPicking(){finishPicking()}
+function clearPractice(){practiceStart=practiceEnd=null;practiceAttempts=0;restart("Ready");practiceUI();drawKey();save()}
+function clearHighlights(){showConfirm("Remove highlights","Remove all highlights from this pattern?","Remove",function(){highlights=[];drawKey();save()},true)}
 function toggleHl(){hlActive=!hlActive;hlStart=hlEnd=null;drawKey();save()}
 function paintHl(){var a=Math.min(hlStart,hlEnd),b=Math.max(hlStart,hlEnd);document.querySelectorAll(".keyStep").forEach(function(el){var x=parseInt(el.dataset.i,10);el.classList.toggle("hl",x>=a&&x<=b?hlMode:isHl(x))})}
 document.addEventListener("pointermove",function(e){if(!hlActive||hlStart===null)return;var el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.classList.contains("keyStep")){hlEnd=parseInt(el.dataset.i,10);paintHl()}});
@@ -144,15 +253,23 @@ function sizeNotes(){var n=$("notes");n.style.height="auto";n.style.height=n.scr
 function notesChanged(){var n=$("notes"),a=n.value.split("\n");if(a.length>100)n.value=a.slice(0,100).join("\n");sizeNotes(); saved.forEach(function(x){if(x.name.toLowerCase()===curName.toLowerCase()){x.notes=n.value;put("ichnosSavedPatterns",saved)}});save()}
 function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 var pendingSaveName="",forceSave=false;
+function openCustom(){$("customModal").style.display="flex";customUI()}
+function closeCustom(){$("customModal").style.display="none"}
+function customSteps(){return $("customPattern").value.toUpperCase().replace(/[^LR]/g,"").split("")}
+function customUI(){$("customCount").textContent=customSteps().length+" steps"}
+function customAdd(side){$("customPattern").value+=side;customUI()}
+function customBack(){var v=$("customPattern").value;$("customPattern").value=v.replace(/[LR](?=[^LR]*$)/i,"");customUI()}
+function customClear(){$("customPattern").value="";customUI()}
+function createCustom(){var steps=customSteps();if(steps.length<7||steps.length>500){showMessage("Custom pattern","Enter between 7 and 500 L and R steps. You have "+steps.length+".");return}P=steps;curName="";highlights=[];practiceStart=practiceEnd=null;lastAttempt=[];stats=blankStats();$("notes").value="";$("pname").value="";$("len").value=P.length;nOpen=false;notesUI();sizeNotes();closeCustom();restart("Custom pattern");drawStats();drawKey();name();practiceUI();replayUI();save();window.scrollTo({top:0,behavior:"smooth"})}
 function savePattern(){var n=$("pname").value.trim()||curName||"Pattern "+(saved.length+1),f=-1; saved.forEach(function(x,j){if(x.name.toLowerCase()===n.toLowerCase())f=j});if(f>=0&&curName.toLowerCase()!==n.toLowerCase()&&!forceSave){pendingSaveName=n;$("duplicateText").textContent='A saved pattern already uses the name "'+saved[f].name+'". Rename this pattern, save it as a copy, or replace the saved pattern.';$("duplicateModal").style.display="flex";return}
-var item={name:n,pattern:P.slice(),notes:$("notes").value,stats:Object.assign({},stats),highlights:JSON.parse(JSON.stringify(highlights))}; if(f>=0)saved[f]=item;else saved.push(item);curName=n;$("pname").value="";var ok=put("ichnosSavedPatterns",saved);drawSaved();name();$("st").textContent=ok?"Saved as "+n:"Saved this session only";$("st").className="done";save()}
+var item={name:n,pattern:P.slice(),notes:$("notes").value,stats:Object.assign({},stats),highlights:JSON.parse(JSON.stringify(highlights))}; var savedIndex=f>=0?f:saved.length; if(f>=0)saved[f]=item;else saved.push(item);curName=n;$("pname").value="";var ok=put("ichnosSavedPatterns",saved);$("savedSearch").value="";saveOpen=false;saveUI();sOpen=true;setOpen=false;setUI();savedUI();drawSaved();name();$("st").textContent=ok?"Saved as "+n:"Saved this session only";$("st").className="done";save();setTimeout(function(){var el=document.querySelector('.item[data-index="'+savedIndex+'"]');if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(function(){el.classList.remove("flash")},1600)}},50)}
 function closeDuplicate(){$("duplicateModal").style.display="none"}
 function duplicateRename(){closeDuplicate();$("pname").focus();$("pname").select()}
 function duplicateCopy(){var base=pendingSaveName,name=base,n=2;
 while(saved.some(function(x){return x.name.toLowerCase()===name.toLowerCase()}))name=base+" "+n++;
 $("pname").value=name;closeDuplicate();savePattern()}
 function duplicateReplace(){forceSave=true;closeDuplicate();savePattern();forceSave=false}
-function loadPattern(j){var x=saved[j];if(!x)return;P=x.pattern.slice();curName=x.name;stats=Object.assign(blankStats(),x.stats||{});highlights=Array.isArray(x.highlights)?JSON.parse(JSON.stringify(x.highlights)):[];$("notes").value=x.notes||"";sizeNotes();$("len").value=P.length;keyUI();restart("Loaded "+x.name);drawStats();drawKey();name();save()}
+function loadPattern(j){var x=saved[j];if(!x)return;P=x.pattern.slice();curName=x.name;stats=Object.assign(blankStats(),x.stats||{});highlights=Array.isArray(x.highlights)?JSON.parse(JSON.stringify(x.highlights)):[];practiceStart=practiceEnd=null;lastAttempt=[];$("notes").value=x.notes||"";sizeNotes();$("len").value=P.length;keyUI();restart("Loaded "+x.name);drawStats();drawKey();name();drawSaved();save()}
 var messageCallback=null;
 function showMessage(title,text){$("messageTitle").textContent=title;$("messageText").textContent=text;$("messageInput").style.display="none";$("messageCancel").style.display="none";$("messageConfirm").textContent="OK";$("messageConfirm").className="";messageCallback=null;$("messageModal").style.display="flex"}
 function showConfirm(title,text,label,callback,danger){$("messageTitle").textContent=title;$("messageText").textContent=text;$("messageInput").style.display="none";$("messageCancel").style.display="";$("messageConfirm").textContent=label;$("messageConfirm").className=danger?"del":"";messageCallback=callback;$("messageModal").style.display="flex"}
@@ -164,23 +281,28 @@ showConfirm("Delete pattern",'Delete saved pattern "'+x.name+'"? This cannot be 
 saved.splice(j,1);put("ichnosSavedPatterns",saved);drawSaved();
 if(curName.toLowerCase()===x.name.toLowerCase()){curName="";name()}
 $("st").textContent="Deleted "+x.name;$("st").className="";save()},true)}
-function savedUI(){$("savedWrap").style.display=sOpen?"block":"none";$("sT").textContent=sOpen?"Saved patterns ▾":"Saved patterns ▸"}
-function saveUI(){$("saveBox").style.display=saveOpen?"grid":"none";$("saveT").textContent=saveOpen?"Save, export, or import ▾":"Save, export, or import ▸"}
-function toggleSave(){saveOpen=!saveOpen;saveUI();save()}
-function toggleSaved(){sOpen=!sOpen;savedUI();save()}
-function drawSaved(){var query=($("savedSearch")?$("savedSearch").value:"").trim().toLowerCase();
+function savedUI(){$("savedWrap").style.display=sOpen?"block":"none";$("sT").textContent="Saved patterns ("+saved.length+") "+(sOpen?"▾":"▸");$("sT").classList.toggle("open",sOpen)}
+function saveUI(){$("saveBox").style.display=saveOpen?"grid":"none";$("saveT").textContent=saveOpen?"Save, export, or import ▾":"Save, export, or import ▸";$("saveT").classList.toggle("open",saveOpen)}
+function toggleSave(){saveOpen=!saveOpen;if(saveOpen){sOpen=false;setOpen=false;savedUI();setUI()}saveUI();save()}
+function toggleSaved(){sOpen=!sOpen;if(sOpen){saveOpen=false;setOpen=false;saveUI();setUI()}savedUI();save()}
+function drawSaved(){savedUI();$("saved").classList.remove("scrollList");var query=($("savedSearch")?$("savedSearch").value:"").trim().toLowerCase();
 if(!saved.length){$("saved").innerHTML='<p class="empty">None saved yet.</p>';return}
 var matches=saved.map(function(x,j){return{x:x,j:j}}).filter(function(item){
 return !query||item.x.name.toLowerCase().includes(query)||String(item.x.pattern.length).includes(query)||(item.x.notes||"").toLowerCase().includes(query)});
 if(!matches.length){$("saved").innerHTML='<p class="empty">No saved patterns match your search.</p>';return}
-$("saved").innerHTML=matches.map(function(item){var x=item.x,j=item.j;
-var q=Object.assign(blankStats(),x.stats||{});return '<div class="item"><div><b>'+esc(x.name)+'</b><div class="meta">'+x.pattern.length+' steps<br>Attempts: '+q.attempts+' &nbsp; Completed: '+q.completed+'<br>Best step: '+q.bestStep+' &nbsp; Best time: '+fmt(q.bestTime)+'</div></div><div class="savedButtons"><button onclick="loadPattern('+j+')">Load</button><button onclick="openShare('+j+')">Export</button><button onclick="renamePattern('+j+')">Rename</button><button class="del" onclick="delPattern('+j+')">Delete</button></div></div>'}).join("")}
-function openReset(){var list=$("resetList"),unsaved=!curName;
+$("saved").classList.toggle("scrollList",matches.length>5);$("saved").innerHTML=matches.map(function(item){var x=item.x,j=item.j;
+var q=Object.assign(blankStats(),x.stats||{});return '<div class="item'+(x.name===curName?' loaded':'')+'" data-index="'+j+'"><div><b>'+esc(x.name)+'</b>'+(x.name===curName?'<span class="loadedTag">Loaded</span>':'')+'<div class="meta">'+x.pattern.length+' steps<br>Attempts: '+q.attempts+' &nbsp; Completed: '+q.completed+'<br>Best step: '+q.bestStep+' &nbsp; Best time: '+fmt(q.bestTime)+'</div></div><div class="savedButtons"><button onclick="loadPattern('+j+')">Load</button><button onclick="openShare('+j+')">Export</button><button onclick="renamePattern('+j+')">Rename</button><button class="del" onclick="delPattern('+j+')">Delete</button></div></div>'}).join("")}
+function filterReset(){var q=$("resetSearch").value.trim().toLowerCase(),any=false;document.querySelectorAll("#resetList .resetItem[data-search]").forEach(function(el){var show=!q||el.dataset.search.includes(q);el.style.display=show?"flex":"none";if(show)any=true});$("resetNoMatch").style.display=any?"none":"block"}
+function openReset(){$("resetSearch").value="";var list=$("resetList"),unsaved=!curName;
 var current='<label class="resetItem'+(unsaved?"":" disabled")+'"><input type="checkbox" class="resetCheck" value="-1"'+(unsaved?"":" disabled")+'><span><b>Current unsaved pattern</b><div class="meta">'+(unsaved?P.length+' steps<br>Attempts: '+stats.attempts+' &nbsp; Completed: '+stats.completed+'<br>Best step: '+stats.bestStep+' &nbsp; Best time: '+fmt(stats.bestTime):"A saved pattern is currently loaded.")+'</div></span></label>';
 var savedList=saved.length?saved.map(function(x,j){var q=Object.assign(blankStats(),x.stats||{});
-return '<label class="resetItem"><input type="checkbox" class="resetCheck" value="'+j+'"><span><b>'+esc(x.name)+'</b><div class="meta">'+x.pattern.length+' steps<br>Attempts: '+q.attempts+' &nbsp; Completed: '+q.completed+'<br>Best step: '+q.bestStep+' &nbsp; Best time: '+fmt(q.bestTime)+'</div></span></label>'}).join(""):'<p class="empty">No saved patterns yet.</p>';
-list.innerHTML=current+savedList;
+return '<label class="resetItem" data-search="'+esc((x.name+' '+x.pattern.length).toLowerCase())+'"><input type="checkbox" class="resetCheck" value="'+j+'"><span><b>'+esc(x.name)+'</b><div class="meta">'+x.pattern.length+' steps<br>Attempts: '+q.attempts+' &nbsp; Completed: '+q.completed+'<br>Best step: '+q.bestStep+' &nbsp; Best time: '+fmt(q.bestTime)+'</div></span></label>'}).join(""):'<p class="empty">No saved patterns yet.</p>';
+list.innerHTML=current+savedList;filterReset();
 $("resetModal").style.display="flex"}
+function openReorder(){if(saved.length<2){showMessage("Reorder saved patterns","Save at least two patterns first.");return}$("reorderList").innerHTML=saved.map(function(x,j){return '<div class="reorderRow" data-index="'+j+'"><span style="flex:1">'+esc(x.name)+'</span><button onclick="moveReorder(this,-1)" aria-label="Move up">\u2191</button><button onclick="moveReorder(this,1)" aria-label="Move down">\u2193</button></div>'}).join("");$("reorderModal").style.display="flex"}
+function moveReorder(btn,dir){var row=btn.closest(".reorderRow"),list=$("reorderList");if(dir<0&&row.previousElementSibling)list.insertBefore(row,row.previousElementSibling);else if(dir>0&&row.nextElementSibling)list.insertBefore(row.nextElementSibling,row);row.scrollIntoView({block:"nearest"})}
+function closeReorder(){$("reorderModal").style.display="none"}
+function finishReorder(){var order=Array.from(document.querySelectorAll("#reorderList .reorderRow")).map(function(r){return saved[parseInt(r.dataset.index,10)]});saved=order;put("ichnosSavedPatterns",saved);closeReorder();drawSaved()}
 function closeReset(){$("resetModal").style.display="none"}
 function confirmReset(){var boxes=document.querySelectorAll(".resetCheck:checked");
 if(!boxes.length){showMessage("Select a pattern","Select at least one pattern whose stats you want to reset.");return}
@@ -264,6 +386,11 @@ saved.push(item);imported.push(item)});
 put("ichnosSavedPatterns",saved);drawSaved();$("importCode").value="";
 loadPattern(saved.length-imported.length);saveOpen=false;saveUI();
 $("st").textContent=imported.length===1?"Imported "+imported[0].name:"Imported "+imported.length+" patterns";$("st").className="done";save()}catch(e){showMessage("Invalid code","That is not a valid Ichnos code. Check that the whole code was copied.")}}
+var pendingRestore=null;
+function downloadBackup(){var data={app:"ichnos",version:1,exportedAt:new Date().toISOString(),patterns:saved};var text=JSON.stringify(data,null,2);var d=new Date(),pad=function(n){return String(n).padStart(2,"0")};var filename="ichnos-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+".json";var file=null;try{file=new File([text],filename,{type:"application/json"})}catch(e){}if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:filename}).catch(function(){});return}var blob=new Blob([text],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);showMessage("Download backup","If no download started, this preview may block downloads. Open Ichnos in your browser and try again.")}
+function restoreBackup(input){var file=input.files&&input.files[0];input.value="";if(!file)return;var reader=new FileReader();reader.onload=function(){try{var data=JSON.parse(reader.result);var patterns=Array.isArray(data)?data:data.patterns;if(!Array.isArray(patterns))throw new Error("bad");patterns=patterns.filter(function(x){return x&&typeof x.name==="string"&&Array.isArray(x.pattern)&&x.pattern.length>=7&&x.pattern.length<=500&&x.pattern.every(function(v){return v==="L"||v==="R"})});if(!patterns.length)throw new Error("empty");pendingRestore=patterns;$("restoreText").textContent="Found "+patterns.length+" pattern"+(patterns.length===1?"":"s")+" in "+file.name+". Merge keeps your current patterns and renames duplicates. Replace deletes your current library first.";$("restoreModal").style.display="flex"}catch(e){showMessage("Restore backup","That file does not look like an Ichnos backup.")}};reader.readAsText(file)}
+function closeRestore(){$("restoreModal").style.display="none";pendingRestore=null}
+function finishRestore(replace){if(!pendingRestore)return;if(replace)saved=[];pendingRestore.forEach(function(x){var item=JSON.parse(JSON.stringify(x)),base=item.name,name=base,n=2;while(saved.some(function(y){return y.name.toLowerCase()===name.toLowerCase()}))name=base+" "+n++;item.name=name;item.notes=item.notes||"";item.stats=Object.assign(blankStats(),item.stats||{});item.highlights=Array.isArray(item.highlights)?item.highlights:[];saved.push(item)});put("ichnosSavedPatterns",saved);drawSaved();closeRestore();showMessage("Restore backup","Backup restored.")}
 function exportAll(){if(!saved.length){showMessage("Nothing to export","There are no saved patterns to export yet.");return}
 var text=saved.map(function(x){return encodeShare({n:x.name,p:x.pattern.join(""),o:x.notes||"",h:x.highlights||[],s:Object.assign(blankStats(),x.stats||{})})}).join("\n");
 function done(){$("st").textContent="Copied "+saved.length+" pattern code"+(saved.length===1?"":"s");$("st").className="done"}
@@ -280,20 +407,22 @@ var wasCurrent=curName.toLowerCase()===x.name.toLowerCase();x.name=newName;
 if(wasCurrent){curName=newName;name()}
 put("ichnosSavedPatterns",saved);drawSaved();save()})}
 function fmt(ms){if(!ms)return"--";var seconds=ms/1000;if(seconds<60)return seconds.toFixed(1)+"s";var minutes=Math.floor(seconds/60),rest=(seconds%60).toFixed(1);return minutes+"m "+rest+"s"}
-function drawStats(){$("stats").style.display=useStats?"block":"none";if(useStats)$("stats").innerHTML='<div class="statGrid"><div class="statCard"><div class="statLabel">Time</div><div class="statValue">'+fmt(elapsed)+'</div></div><div class="statCard"><div class="statLabel">Attempts</div><div class="statValue">'+stats.attempts+'</div></div><div class="statCard"><div class="statLabel">Completed</div><div class="statValue">'+stats.completed+'</div></div></div><div class="statGrid"><div class="statCard"><div class="statLabel">Best step</div><div class="statValue">'+stats.bestStep+'</div></div><div class="statCard"><div class="statLabel">Best time</div><div class="statValue">'+fmt(stats.bestTime)+'</div></div></div>'}
+function drawStats(){$("stats").style.display=useStats?"block":"none";if(useStats){var practice=practiceStart!==null;$("stats").innerHTML='<div class="statGrid"><div class="statCard"><div class="statLabel">Time</div><div class="statValue">'+fmt(elapsed)+'</div></div><div class="statCard"><div class="statLabel">Attempts</div><div class="statValue">'+(practice?practiceAttempts:stats.attempts)+'</div></div><div class="statCard"><div class="statLabel">Completed</div><div class="statValue">'+(practice?0:stats.completed)+'</div></div></div><div class="statGrid"><div class="statCard"><div class="statLabel">Best step</div><div class="statValue">'+(practice?0:stats.bestStep)+'</div></div><div class="statCard"><div class="statLabel">Best time</div><div class="statValue">'+(practice?"--":fmt(stats.bestTime))+'</div></div></div>'}}
 function startTimer(){if(!useStats||timer)return;t0=Date.now()-elapsed;timer=setInterval(function(){elapsed=Date.now()-t0;drawStats()},100)}
 function stopTimer(){if(timer){clearInterval(timer);timer=null;elapsed=Date.now()-t0}}
 function resetTimer(){if(timer)clearInterval(timer);timer=null;t0=0;elapsed=0;drawStats()}
-function apply(){document.body.setAttribute("data-theme",theme);$("keyL").value=pair[0];$("keyR").value=pair[1];if(["LR","01","12","AB","XY","←→"].includes(pair))$("preset").value=pair;else $("preset").value="custom";$("statsOn").checked=useStats;$("vibrationLevel").value=vibrationLevel;$("theme").value=theme; $("lb").textContent=pair==="LR"?"LEFT":pair[0];$("rb").textContent=pair==="LR"?"RIGHT":pair[1];drawKey();drawStats()}
-function setUI(){$("setBox").style.display=setOpen?"block":"none";$("setT").textContent=setOpen?"Settings ▾":"Settings ▸"}
-function toggleSet(){setOpen=!setOpen;setUI();save()}
+function apply(){document.body.setAttribute("data-theme",theme);$("keyL").value=pair[0];$("keyR").value=pair[1];if(["LR","01","12","AB","XY","←→"].includes(pair))$("preset").value=pair;else $("preset").value="custom";$("statsOn").checked=useStats;$("progressOn").checked=showProgress;$("progressWrap").style.display=showProgress?"block":"none";$("progressDivider").style.display=showProgress?"none":"block";$("cnt").style.display=showProgress?"block":"none";$("vibrationLevel").value=vibrationLevel;$("theme").value=theme;$("uiScale").value=uiScale;document.body.style.zoom=uiScale==="small"?"0.76":uiScale==="large"?"0.96":"0.86"; $("lb").textContent=pair==="LR"?"LEFT":pair[0];$("rb").textContent=pair==="LR"?"RIGHT":pair[1];drawKey();drawStats()}
+function setUI(){$("setBox").style.display=setOpen?"block":"none";$("setT").textContent=setOpen?"Settings ▾":"Settings ▸";$("setT").classList.toggle("open",setOpen)}
+function toggleSet(){setOpen=!setOpen;if(setOpen){saveOpen=false;sOpen=false;saveUI();savedUI()}setUI();save()}
 function changePreset(){if($("preset").value==="custom"){$("keyL").focus();$("keyL").select();save();return}pair=$("preset").value;apply();save()}
 function changeKeys(){var a=$("keyL").value.trim().toUpperCase(),b=$("keyR").value.trim().toUpperCase();
 if(!/^\S$/.test(a)||!/^\S$/.test(b)||a===b){apply();$("st").textContent="Use two different characters";$("st").className="fail";return}
 pair=a+b;apply();save()}
 function changeStats(){useStats=$("statsOn").checked;if(!useStats)resetTimer();apply();save()}
+function changeProgress(){showProgress=$("progressOn").checked;apply();save()}
 function changeVibration(){vibrationLevel=$("vibrationLevel").value;buzz(false);save()}
 function changeTheme(){theme=$("theme").value;apply();save()}
+function changeScale(){uiScale=$("uiScale").value;apply();save()}
 function openKb(){try{$("phone").focus({preventScroll:true})}catch(e){$("phone").focus()}}
 function kbInput(x){var v=x.value;x.value="";if(!v)return;var k=v.charAt(v.length-1).toUpperCase();if(k===pair[0])choose("L");else if(k===pair[1])choose("R")}
 function kbKey(e){if(e.ctrlKey||e.metaKey||e.altKey)return;var k=e.key==="ArrowLeft"?"←":e.key==="ArrowRight"?"→":e.key.toUpperCase();if(k===pair[0]){e.preventDefault();choose("L")}else if(k===pair[1]){e.preventDefault();choose("R")}}
